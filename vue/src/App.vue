@@ -30,9 +30,7 @@
 </template>
 
 <script>
-import Header from "./components/AppHeader.vue";
 export default {
-  components: Header,
   
   
 }
@@ -50,4 +48,3 @@ export default {
 // Your custom styles go below this point
 
 </style>
-    AppHeader

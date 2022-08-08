@@ -19,10 +19,10 @@ namespace Capstone.Controllers
             CardDAO = dao;
         }
 
-        [HttpGet()]
-        public IActionResult GetCard(int cardId)
+        [HttpGet("{id}")]
+        public IActionResult GetCard(int id)
         {
-            Card result = CardDAO.GetCardById(cardId);
+            Card result = CardDAO.GetCardById(id);
             if (result != null)
             {
                 return Ok(result);

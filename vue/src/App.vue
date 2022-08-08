@@ -25,13 +25,13 @@
         &nbsp;|&nbsp;Logout
       </router-link>
     </div>
-    
     <router-view />
   </div>
 </template>
 
 <script>
 export default {
+  
   
 }
 </script>

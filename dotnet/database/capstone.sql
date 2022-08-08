@@ -31,8 +31,8 @@ CREATE TABLE deck (
 )
 CREATE TABLE card (
 	card_id int IDENTITY(1,1) PRIMARY KEY NOT NULL,
-	title nvarchar(100) NOT NULL,
-	fact nvarchar(150) NOT NULL,
+	question nvarchar(100) NOT NULL,
+	answer nvarchar(150) NOT NULL,
 	deck_id int NOT NULL,
 	FOREIGN KEY (deck_id) REFERENCES deck (deck_id)
 )
@@ -43,7 +43,7 @@ INSERT INTO users (username, password_hash, salt, user_role) VALUES ('user','Jg4
 INSERT INTO users (username, password_hash, salt, user_role) VALUES ('admin','YhyGVQ+Ch69n4JMBncM4lNF/i9s=', 'Ar/aB2thQTI=','admin');
 INSERT INTO deck (deck_name, user_id) VALUES ('MyDeck', 1);
 INSERT INTO deck (deck_name, user_id) VALUES ('Mohammed''s Deck', 1);
-INSERT INTO card (fact, deck_id, title) VALUES ('Did you know Matt has a caffeine addiction?', 1, 'Bob''s Burgers');
-INSERT INTO card (fact, deck_id, title) VALUES ('We are terrible at programming', 1, 'Programmer Tears');
+INSERT INTO card (answer, deck_id, question) VALUES ('Did you know Matt has a caffeine addiction?', 1, 'Bob''s Burgers');
+INSERT INTO card (answer, deck_id, question) VALUES ('We are terrible at programming', 1, 'Programmer Tears');
 GO
 

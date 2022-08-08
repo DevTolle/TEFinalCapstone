@@ -48,6 +48,8 @@ namespace Capstone
             // Non-testing settings will be pulled from the secure environment when hosted on a server
             services.AddSingleton<ITokenGenerator>(sp => new JwtGenerator(Configuration["JwtSecret"]));
             services.AddSingleton<IPasswordHasher>(sp => new PasswordHasher());
+            services.AddSingleton<ICardDAO>(sp => new CardDAO());
+            services.AddSingleton<IDeckDAO>(sp => new DeckDAO());
 
             string connectionString = Configuration.GetConnectionString("Project");
             services.AddTransient<IUserDAO>(sp => new UserSqlDAO(connectionString));

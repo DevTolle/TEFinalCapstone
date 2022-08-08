@@ -25,13 +25,15 @@
         &nbsp;|&nbsp;Logout
       </router-link>
     </div>
-    
     <router-view />
   </div>
 </template>
 
 <script>
+import Header from "./components/AppHeader.vue";
 export default {
+  components: Header,
+  
   
 }
 </script>
@@ -48,3 +50,4 @@ export default {
 // Your custom styles go below this point
 
 </style>
+    AppHeader

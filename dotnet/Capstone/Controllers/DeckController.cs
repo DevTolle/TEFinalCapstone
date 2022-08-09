@@ -35,6 +35,7 @@ namespace Capstone.Controllers
         } 
 
         [HttpGet]
+        [Authorize]
         public IActionResult GetAllDeckByCurrentUser()
         {
             List<Deck> decks =  DeckDAO.GetAllDecksByCurrentUser(Int32.Parse(User.FindFirst("sub")?.Value));

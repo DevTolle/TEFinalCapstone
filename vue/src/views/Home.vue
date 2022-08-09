@@ -7,10 +7,11 @@
 </template>
 
 <script>
-import viewCard from '../components/viewCard.vue';
-
+import ViewCard from '../components/viewCard.vue';
 export default {
   name: "home",
-  components: { viewCard },
+  components: {ViewCard}
 };
 </script>
+<style>
+</style>

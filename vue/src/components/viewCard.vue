@@ -7,8 +7,6 @@
           <button v-on:click="displayAnswer">Show Answer</button>
           <p v-if="isShown">{{card.answer}}</p>
       </div>
-      
-
   </div>
 </template>
 

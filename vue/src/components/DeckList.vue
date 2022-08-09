@@ -1,15 +1,14 @@
 <template>
   <div>
     <h1>Deck List:</h1>
-    <div v-for="deck of listOfDecks"
-         v-bind:key="deck.deckId"> {{deck.deckName}}
-    </div>
+    <deck-card v-for="deck of listOfDecks"
+         v-bind:key="deck.deckId" :title="deck.deckName" />
   </div>
 </template>
 
 <script>
 import DeckService from '../services/DeckService.js';
-
+import DeckCard from '../components/DeckCard.vue';
 
 export default {
     name: 'deckList',
@@ -17,6 +16,10 @@ export default {
         return {
             listOfDecks: [],
         }
+    },
+
+    components: {
+        DeckCard
     },
     
     created() {

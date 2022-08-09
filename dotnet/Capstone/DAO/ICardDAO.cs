@@ -10,5 +10,6 @@ namespace Capstone.DAO
     {
         public Card GetCardById(int cardId);
         public List<Card> GetCardByDeck(int deckId);
+        public List<Card> GetAllCardsForUser(int userID);
     }
 }

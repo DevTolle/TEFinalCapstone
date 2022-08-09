@@ -2,8 +2,7 @@
   <div>
       <h1>Card</h1>
       <div>
-          <button v-on:click="getCard">Show Question</button>
-          <p>{{this.card.question}}</p>
+          <p>Question: {{this.card.question}}</p>
           <button v-on:click="displayAnswer">Show Answer</button>
           <p v-if="isShown">{{card.answer}}</p>
       </div>
@@ -25,9 +24,20 @@ export default {
 
             },
             isShown: false,
-
-
         }
+    },
+    created(){
+        console.log('created')
+        cardService.getCard(this.$route.params.id)
+                .then(response => {
+                    if (response.status == 200){
+                        this.card = response.data; 
+                        console.log(response.data.question);
+                        return response.cardId;
+                    }
+                
+                })
+
     },
 
     methods: {
@@ -42,11 +52,11 @@ export default {
                         return response.cardId;
                     }
                 
-            })
+                })
         },
         displayAnswer(){
             this.isShown = true;
-        }
+        },
 
     }
 

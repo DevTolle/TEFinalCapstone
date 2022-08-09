@@ -3,14 +3,32 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using System.Data.SqlClient;
 
 namespace Capstone.DAO
 {
     public class DeckDAO : IDeckDAO
     {
-        public Deck GetDeckById(int deckId)
+        private readonly string connStr = "Server=.\\SQLEXPRESS;Database=final_capstone;Trusted_Connection=True;";
+        private string getDeckCmd = "SELECT d.deck_name, d.deck_id, d.user_id FROM deck d WHERE d.deck_id = @id";
+        public Deck GetDeckById(int id)
         {
-            throw new NotImplementedException();
+            using (SqlConnection conn = new SqlConnection(connStr))
+            {
+                conn.Open();
+                Deck result = new Deck();
+                SqlCommand cmd = new SqlCommand(getDeckCmd, conn);
+                cmd.Parameters.AddWithValue("id", id);
+                SqlDataReader reader = cmd.ExecuteReader();
+                while (reader.Read())
+                {
+                    result.DeckID = Convert.ToInt32(reader["deck_id"]);
+                    result.DeckName = Convert.ToString(reader["deck_name"]);
+                    result.UserID = Convert.ToInt32(reader["user_id"]);
+                    break;
+                }
+                return result;
+            }
         }
     }
 }

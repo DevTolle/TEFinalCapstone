@@ -14,5 +14,24 @@ namespace Capstone.Controllers
     [ApiController]
     public class DeckController : ControllerBase
     {
+        private readonly IDeckDAO DeckDAO;
+        public DeckController(IDeckDAO dao)
+        {
+            DeckDAO = dao;
+
+        }
+        [HttpGet("{id}")]
+        public IActionResult GetDeckById(int id)
+        {
+            Deck result = DeckDAO.GetDeckById(id);
+            if (result != null)
+            {
+                return Ok(result);
+            }
+            else
+            {
+                return BadRequest();
+            }
+        } 
     }
 }

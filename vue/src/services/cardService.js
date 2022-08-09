@@ -1,9 +1,9 @@
 import axios from 'axios';
 
 export default {
-    getCard(){
+    getCard(id){
         console.log('Click me is working!')
         
-        return axios.get(`card/1`);
+        return axios.get(`card/${id}`);
     }
 }

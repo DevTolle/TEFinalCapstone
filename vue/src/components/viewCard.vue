@@ -34,8 +34,9 @@ export default {
 
     methods: {
         getCard(cardId){
-            
-            cardService.getCard(cardId)
+            console.log(this.$route.params.id);
+            cardId;
+            cardService.getCard(this.$route.params.id)
                 .then(response => {
                     if (response.status == 200){
                         this.card = response.data; 

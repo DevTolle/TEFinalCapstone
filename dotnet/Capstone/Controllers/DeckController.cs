@@ -33,5 +33,19 @@ namespace Capstone.Controllers
                 return BadRequest();
             }
         } 
+
+        [HttpGet]
+        public IActionResult GetAllDeckByCurrentUser()
+        {
+            List<Deck> decks =  DeckDAO.GetAllDecksByCurrentUser(Int32.Parse(User.FindFirst("sub")?.Value));
+
+            if (decks != null)
+            {
+                return Ok(decks);
+            }
+
+            return BadRequest();
+
+        }
     }
 }

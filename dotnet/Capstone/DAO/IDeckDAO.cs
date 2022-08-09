@@ -9,5 +9,7 @@ namespace Capstone.DAO
     public interface IDeckDAO
     {
         public Deck GetDeckById(int deckId);
+        public List<Deck> GetAllDecksByCurrentUser(int userId);
+
     }
 }

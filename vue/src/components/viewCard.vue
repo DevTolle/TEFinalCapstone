@@ -10,7 +10,7 @@
 </template>
 
 <script>
-import cardService from '../services/cardService.js';
+import CardService from '../services/CardService.js';
 
 export default {
     name: 'card',
@@ -28,7 +28,7 @@ export default {
     },
     created(){
         console.log('created')
-        cardService.getCard(this.$route.params.id)
+        CardService.getCard(this.$route.params.id)
                 .then(response => {
                     if (response.status == 200){
                         this.card = response.data; 
@@ -44,7 +44,7 @@ export default {
         getCard(cardId){
             console.log(this.$route.params.id);
             cardId;
-            cardService.getCard(this.$route.params.id)
+            CardService.getCard(this.$route.params.id)
                 .then(response => {
                     if (response.status == 200){
                         this.card = response.data; 

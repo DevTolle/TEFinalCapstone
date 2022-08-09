@@ -5,14 +5,18 @@
   <div id="app" class="container"> <!-- If you start to get random styling you don't like, remove container from this div -->  
     <nav-bar />
     <router-view />
+    <deck-list />
   </div>
 </template>
 
 <script>
-import NavBar from './components/NavBar.vue'
+import NavBar from './components/NavBar.vue';
+import DeckList from './components/DeckList.vue';
+
 export default {
   components : {
-    NavBar
+    NavBar,
+    DeckList
   }
 }
 </script>

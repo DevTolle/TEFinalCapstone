@@ -7,7 +7,7 @@
 </template>
 
 <script>
-import cardService from '../services/cardService.js';
+import CardService from '../services/CardService.js';
 
 export default {
     data(){
@@ -16,7 +16,7 @@ export default {
         }
     },
     created() {
-        cardService.getAllCardsByUserId(1)
+        CardService.getAllCardsByUserId(1)
             .then(response => {
                 if(response.status == 200){
                     this.listOfCards = response.data;

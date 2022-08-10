@@ -21,6 +21,7 @@ namespace Capstone.Controllers
 
         }
         [HttpGet("{id}")]
+        [Authorize]
         public IActionResult GetDeckById(int id)
         {
             Deck result = DeckDAO.GetDeckById(id);

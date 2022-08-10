@@ -31,7 +31,7 @@ namespace Capstone.Controllers
             }
             else
             {
-                return BadRequest();
+                return NotFound();
             }
         } 
 
@@ -46,8 +46,10 @@ namespace Capstone.Controllers
                 return Ok(decks);
             }
 
-            return BadRequest();
+            return NotFound();
 
         }
+
+        
     }
 }

@@ -7,6 +7,7 @@ import Register from "../views/Register.vue";
 import store from "../store/index";
 import CardList from "../views/CardList.vue"
 import DeckList from "../components/DeckList.vue";
+import QuestionList from "../components/QuestionList.vue"
 
 Vue.use(Router);
 
@@ -68,6 +69,11 @@ const router = new Router({
       path: '/deck',
       name: 'displayDeckList',
       component: DeckList
+    },
+    {
+      path:'/card/deck/:id',
+      name: "getCardsByDeck",
+      component: QuestionList
     }
   ],
 });

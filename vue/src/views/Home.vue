@@ -13,7 +13,7 @@ export default {
   name: "home",
   components: {
     DeckList
-  }
+  },
 };
 </script>
 <style>

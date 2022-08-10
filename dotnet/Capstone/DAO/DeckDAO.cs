@@ -12,6 +12,8 @@ namespace Capstone.DAO
         private readonly string connStr = "Server=.\\SQLEXPRESS;Database=final_capstone;Trusted_Connection=True;";
         private string getDeckCmd = "SELECT d.deck_name, d.deck_id, d.user_id FROM deck d WHERE d.deck_id = @id";
         private readonly string getDecksByUser = "SELECT d.deck_name, d.deck_id, d.user_id FROM deck d WHERE d.user_id = @id;";
+
+        private readonly string insertDeckValue = "INSERT INTO deck(deck_name, user_id) VALUES (@deck, @id)";
         public Deck GetDeckById(int id)
         {
             using (SqlConnection conn = new SqlConnection(connStr))
@@ -53,6 +55,46 @@ namespace Capstone.DAO
                 }
                 return decks;
             }
+        }
+
+  
+        public bool createDeck(string deckName, int userID )
+        {
+            using (SqlConnection conn = new SqlConnection(connStr))
+            {
+                conn.Open();
+                SqlCommand cmd = new SqlCommand(insertDeckValue, conn);
+                cmd.Parameters.AddWithValue("id", userID);
+                cmd.Parameters.AddWithValue("@deck", deckName);
+
+               /* SqlDataReader reader = cmd.ExecuteScalar(); 
+                while (reader)  
+               */
+                
+
+            }
+
+            return true;
+
+                
+
+
+            /*
+            using (SqlConnection conn = new SqlConnection(connectionString))
+            {
+                conn.Open();
+
+                SqlCommand cmd = new SqlCommand(sqlAddUser, conn);
+                cmd.Parameters.AddWithValue("@username", username);
+                cmd.Parameters.AddWithValue("@password_hash", hash.Password);
+                cmd.Parameters.AddWithValue("@salt", hash.Salt);
+                cmd.Parameters.AddWithValue("@user_role", role);
+                cmd.ExecuteNonQuery();
+            }
+
+            return GetUser(username);
+            */
+
         }
     }
 }

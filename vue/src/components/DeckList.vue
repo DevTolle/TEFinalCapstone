@@ -16,13 +16,11 @@
         Start a study session
       </button>
     </div>
-    <deck-card />
   </div>
 </template>
 
 <script>
 import DeckService from "../services/DeckService.js";
-import DeckCard from "../components/DeckCard.vue";
 
 export default {
   name: "deckList",
@@ -32,9 +30,6 @@ export default {
     };
   },
 
-  components: {
-    DeckCard,
-  },
 
   created() {
     DeckService.getAllDecksByUserId().then((response) => {

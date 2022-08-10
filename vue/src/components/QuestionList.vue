@@ -16,6 +16,11 @@
         Flip
       </button>
     </div>
+    <button
+        type="button"
+        class="btn btn-primary">
+        Add a Question
+      </button>
   </div>
 </template>
 

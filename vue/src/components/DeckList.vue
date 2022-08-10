@@ -1,6 +1,6 @@
 <template>
   <div>
-    <h1>Deck List:</h1>
+    <h2>Deck List:</h2>
     <div
       v-for="deck of listOfDecks"
       v-bind:key="deck.deckId"

@@ -41,14 +41,15 @@ CREATE TABLE card (
 -- These values should not be kept when going to Production
 INSERT INTO users (username, password_hash, salt, user_role) VALUES ('user','Jg45HuwT7PZkfuKTz6IB90CtWY4=','LHxP4Xh7bN0=','user');
 INSERT INTO users (username, password_hash, salt, user_role) VALUES ('admin','YhyGVQ+Ch69n4JMBncM4lNF/i9s=', 'Ar/aB2thQTI=','admin');
-INSERT INTO deck (deck_name, user_id) VALUES ('MyDeck', 1);
-INSERT INTO deck (deck_name, user_id) VALUES ('Mohammed''s Deck', 1);
+INSERT INTO deck (deck_name, user_id) VALUES ('User Deck', 1);
+INSERT INTO deck (deck_name, user_id) VALUES ('User Deck 2', 1);
 INSERT INTO deck (deck_name, user_id) VALUES ('Admin Deck', 2);
 INSERT INTO deck (deck_name, user_id) VALUES ('Another Deck', 2);
-INSERT INTO card (answer, deck_id, question) VALUES ('Did you know Matt has a caffeine addiction?', 1, 'Bob''s Burgers');
-INSERT INTO card (answer, deck_id, question) VALUES ('We are terrible at programming', 1, 'Programmer Tears');
-INSERT INTO card (answer, deck_id, question) VALUES ('As much as a woodchuck would chuck wood', 2, 'How much');
-INSERT INTO card (answer, deck_id, question) VALUES ('What', 3, 'why');
-
-
+INSERT INTO deck (deck_name, user_id) VALUES ('Out of order Deck', 1);
+INSERT INTO card (answer, deck_id, question) VALUES ('Appropriate answer', 1, 'Question 1');
+INSERT INTO card (answer, deck_id, question) VALUES ('This is working', 1, 'Question 2');
+INSERT INTO card (answer, deck_id, question) VALUES ('Another answer', 2, 'Another Question');
+INSERT INTO card (answer, deck_id, question) VALUES ('This is an admins answer', 3, 'This is an admins Question');
+INSERT INTO card (answer, deck_id, question) VALUES ('Batman', 5, 'What man?');
+INSERT INTO card (answer, deck_id, question) VALUES ('I''m not', 4, 'Why are you nervous?');
 GO

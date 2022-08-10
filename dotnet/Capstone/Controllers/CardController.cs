@@ -9,7 +9,7 @@ using Capstone.DAO;
 
 namespace Capstone.Controllers
 {
-    [Route("[controller]")]
+    [Route("/")]
     [ApiController]
     public class CardController : ControllerBase
     {
@@ -19,7 +19,7 @@ namespace Capstone.Controllers
             CardDAO = dao;
         }
 
-        [HttpGet("{id}")]
+        [HttpGet("card/{id}")]
         public IActionResult GetCard(int id)
         {
             Card result = CardDAO.GetCardById(id);
@@ -27,7 +27,19 @@ namespace Capstone.Controllers
             {
                 return Ok(result);
             }
-            return BadRequest();
+            return NotFound();
+        }
+
+        [HttpGet("user/{id}")]
+
+        public IActionResult GetCardByUser(int id)
+        {
+            List<Card> cards = CardDAO.GetAllCardsForUser(id);
+            if(cards != null)
+            {
+                return Ok(cards);
+            }
+            return NotFound();
         }
     }
 }

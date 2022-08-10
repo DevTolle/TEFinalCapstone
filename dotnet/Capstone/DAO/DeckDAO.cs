@@ -11,6 +11,7 @@ namespace Capstone.DAO
     {
         private readonly string connStr = "Server=.\\SQLEXPRESS;Database=final_capstone;Trusted_Connection=True;";
         private string getDeckCmd = "SELECT d.deck_name, d.deck_id, d.user_id FROM deck d WHERE d.deck_id = @id";
+        private readonly string getDecksByUser = "SELECT d.deck_name, d.deck_id, d.user_id FROM deck d WHERE d.user_id = @id;";
         public Deck GetDeckById(int id)
         {
             using (SqlConnection conn = new SqlConnection(connStr))
@@ -28,6 +29,29 @@ namespace Capstone.DAO
                     break;
                 }
                 return result;
+            }
+        }
+
+        public List<Deck> GetAllDecksByCurrentUser(int userId)
+        {
+            List<Deck> decks = new List<Deck>();
+
+            using (SqlConnection conn = new SqlConnection(connStr))
+            {
+                conn.Open();
+                SqlCommand cmd = new SqlCommand(getDecksByUser, conn);
+                cmd.Parameters.AddWithValue("id", userId);
+                SqlDataReader reader = cmd.ExecuteReader();
+                while (reader.Read())
+                {
+                    Deck result = new Deck();
+                    result.DeckID = Convert.ToInt32(reader["deck_id"]);
+                    result.DeckName = Convert.ToString(reader["deck_name"]);
+                    result.UserID = Convert.ToInt32(reader["user_id"]);
+                    decks.Add(result);
+                   
+                }
+                return decks;
             }
         }
     }

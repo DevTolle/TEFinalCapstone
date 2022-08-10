@@ -1,7 +1,7 @@
 <template>
   <div>
       <h1>Card</h1>
-      <div>
+      <div class="card">
           <p>Question: {{this.card.question}}</p>
           <button v-on:click="displayAnswer">Show Answer</button>
           <p v-if="isShown">{{card.answer}}</p>
@@ -64,5 +64,10 @@ export default {
 </script>
 
 <style>
+
+.card{
+    background-color: rgb(233, 224, 224);
+    padding: 10rem;
+}
 
 </style>

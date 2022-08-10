@@ -8,15 +8,11 @@
 </template>
 
 <script>
-import CardService from '../services/CardService.js' // Temporary Addition of the card service for testing
 import DeckList from '../components/DeckList.vue'
 export default {
   name: "home",
   components: {
     DeckList
-  },
-  created() {
-    CardService.getCardsByDeck(1);
   }
 };
 </script>

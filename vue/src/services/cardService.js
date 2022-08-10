@@ -7,10 +7,10 @@ export default {
         return axios.get(`card/${id}`);
     },
 
-    getAllCardsByUserId(id){
-        console.log(axios.get(`user/${id}`));
-        return axios.get(`user/${id}`);
-    },
+    // getAllCardsByUserId(id){
+    //     console.log(axios.get(`user/${id}`));
+    //     return axios.get(`user/${id}`);
+    // },
     getCardsByDeck(id) {
         console.log(axios.get(`card/deck/${id}`));
         return axios.get(`card/deck/${id}`);

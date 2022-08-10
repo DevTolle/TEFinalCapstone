@@ -4,6 +4,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using Microsoft.AspNetCore.Authorization;
 using Capstone.Models;
 using Capstone.DAO;
 
@@ -40,6 +41,21 @@ namespace Capstone.Controllers
                 return Ok(cards);
             }
             return NotFound();
+        }
+
+        [HttpGet("card/deck/{id}")]
+        [Authorize]
+        public IActionResult GetCardsByDeck(int id)
+        {
+            List<Card> cards = CardDAO.GetCardsByDeck(id);
+            if (cards != null)
+            {
+                return Ok(cards);
+            }
+            else
+            {
+                return NotFound();
+            }
         }
     }
 }

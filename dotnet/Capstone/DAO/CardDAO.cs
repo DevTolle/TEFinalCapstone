@@ -11,10 +11,27 @@ namespace Capstone.DAO
     {
         private readonly string connStr = "Server=.\\SQLEXPRESS;Database=final_capstone;Trusted_Connection=True;";
         private string getCardCmd = "SELECT c.question, c.answer, c.deck_id FROM card c WHERE c.card_id = @id";
-        private string getAllCardsForUser = "select d.deck_id, c.question, c.answer FROM card c INNER JOIN deck d ON d.deck_id = c.deck_id WHERE d.user_id = @id";
-        public List<Card> GetCardByDeck(int deckId)
+        private string getAllCardsForUser = "SELECT d.deck_id, c.question, c.answer FROM card c INNER JOIN deck d ON d.deck_id = c.deck_id WHERE d.user_id = @id";
+        private string getCardsByDeck = "SELECT c.question, c.answer FROM card c WHERE c.deck_id = @id";
+        public List<Card> GetCardsByDeck(int deckId)
         {
-            throw new NotImplementedException();
+            using (SqlConnection conn = new SqlConnection(connStr))
+            {
+                conn.Open();
+                List<Card> results = new List<Card>();
+                SqlCommand cmd = new SqlCommand(getCardsByDeck, conn);
+                cmd.Parameters.AddWithValue("id", deckId);
+                SqlDataReader reader = cmd.ExecuteReader();
+                while (reader.Read())
+                {
+                    Card card = new Card();
+                    card.DeckID = deckId;
+                    card.Question = Convert.ToString(reader["question"]);
+                    card.Answer = Convert.ToString(reader["answer"]);
+                    results.Add(card);
+                }
+                return results;
+            }
         }
 
         public Card GetCardById(int cardId)

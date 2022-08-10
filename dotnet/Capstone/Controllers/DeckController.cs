@@ -21,6 +21,7 @@ namespace Capstone.Controllers
 
         }
         [HttpGet("{id}")]
+        [Authorize]
         public IActionResult GetDeckById(int id)
         {
             Deck result = DeckDAO.GetDeckById(id);
@@ -30,7 +31,7 @@ namespace Capstone.Controllers
             }
             else
             {
-                return BadRequest();
+                return NotFound();
             }
         } 
 
@@ -45,8 +46,10 @@ namespace Capstone.Controllers
                 return Ok(decks);
             }
 
-            return BadRequest();
+            return NotFound();
 
         }
+
+        
     }
 }

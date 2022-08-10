@@ -5,6 +5,7 @@
       v-for="deck of listOfDecks"
       v-bind:key="deck.deckId"
       :title="deck.deckName"
+      :id="deck.deckId"
     />
   </div>
 </template>

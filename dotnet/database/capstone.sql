@@ -52,8 +52,3 @@ INSERT INTO card (answer, deck_id, question) VALUES ('What', 3, 'why');
 
 
 GO
-
-SELECT c.card_id, c.question, c.answer, c.deck_id FROM card c WHERE deck_id = 1;
-GO
-
-select d.deck_id, c.question, c.answer FROM card c INNER JOIN deck d ON d.deck_id = c.deck_id WHERE d.user_id = 1

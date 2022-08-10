@@ -9,7 +9,7 @@ namespace Capstone.DAO
     public interface ICardDAO
     {
         public Card GetCardById(int cardId);
-        public List<Card> GetCardByDeck(int deckId);
+        public List<Card> GetCardsByDeck(int deckId);
         public List<Card> GetAllCardsForUser(int userID);
     }
 }

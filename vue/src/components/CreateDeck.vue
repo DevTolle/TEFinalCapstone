@@ -32,10 +32,8 @@ export default {
     submitDeck() {
         console.log(this.deck);
       DeckService.createDeck(this.deck).then((r) => {
-        if (r.status == 200) {
-          console.log("Success");
-        } else {
-          console.log(r);
+        if (r.status == 201) {
+          this.$router.push('home');
         }
       });
     },

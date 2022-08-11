@@ -16,7 +16,7 @@
         Flip
       </button>
     </div>
-    <button
+    <button v-on:click="goToCreateCard()"
         type="button"
         class="btn btn-primary">
         Add a Question
@@ -31,6 +31,16 @@ export default {
     return {
       cardsByDeck: [],
     };
+  },
+  methods: {
+    goToCreateCard() {
+      this.$router.push({name: "addCard" , params: {id: this.currentDeck}})
+    }
+  },
+  computed: {
+    currentDeck () {
+      return this.$route.params.id;
+    }
   },
   created() {
     CardService.getCardsByDeck(this.$route.params.id).then((response) => {

@@ -33,7 +33,7 @@ export default {
 
 #nav{
   background: chocolate;
-  padding: 40px;
+  padding: 4rem;
 
 }
 

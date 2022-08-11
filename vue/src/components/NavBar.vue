@@ -37,9 +37,14 @@ export default {};
 </script>
 
 <style>
-#nav {
-  background: chocolate;
-  padding: 4rem;
+
+
+#nav{
+  background: #48483A;
+  padding: 2rem;
+  padding-left: 4rem;
+
+
 }
 
 .nav-item {

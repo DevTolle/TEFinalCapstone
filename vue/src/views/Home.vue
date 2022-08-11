@@ -30,8 +30,18 @@ export default {
 
 .home{
   background: #eae2b7;
-  padding: 4rem;
+  padding: 2rem 4rem;
   height: 100%;
+  width: 100vw;
+  width: 100%;
+  /* margin: 4rem; */
+
+}
+
+.home > h1 {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 4rem;
 }
 
 .container > .class > h1 {

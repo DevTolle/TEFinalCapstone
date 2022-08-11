@@ -1,6 +1,6 @@
 <template>
-  <div>
-    <h2>Decks:</h2>
+  <div class="deck">
+    <h3>Decks:</h3>
     <div
       v-for="deck of listOfDecks"
       v-bind:key="deck.deckId"
@@ -48,8 +48,19 @@ export default {
 </script>
 
 <style>
+.deck{
+  margin-top: 2rem;
+}
+
+.deck > h3 {
+  background-color: lawngreen;
+  width:fit-content;
+}
+
 .card {
   display: inline-flex;
-  margin-right: 50px;
+  margin-right: 20px;
 }
+
+
 </style>

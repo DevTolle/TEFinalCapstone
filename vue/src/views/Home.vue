@@ -1,7 +1,7 @@
 <template>
   <div class="home">
-    <h1>Home</h1>
-    <p>Welcome to QuizProduct!</p>
+    <h1>Welcome to QuizProduct!</h1>
+    <!-- <p>Welcome to QuizProduct!</p> -->
     <deck-list v-if="$store.state.token" />
 
     <button v-on:click="goToAddDeck"
@@ -30,5 +30,14 @@ export default {
 
 .home{
   background: #eae2b7;
+  padding: 4rem;
+}
+
+.container > .class > h1 {
+  background: black;
+  margin-bottom: 10px;
+
+
+
 }
 </style>

@@ -50,6 +50,22 @@ namespace Capstone.Controllers
 
         }
 
+        [HttpPost]
+        [Authorize]
+
+        public IActionResult CreateNewDeck(Deck deck)
+        {
+            bool isCreated = DeckDAO.createDeck(deck.DeckName, Int32.Parse(User.FindFirst("sub")?.Value));
+
+            if (isCreated)
+            {
+                return StatusCode(201);
+            }
+
+            return NotFound();
+            
+
+        }
         
     }
 }

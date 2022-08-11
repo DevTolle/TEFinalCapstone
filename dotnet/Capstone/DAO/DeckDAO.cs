@@ -67,34 +67,15 @@ namespace Capstone.DAO
                 cmd.Parameters.AddWithValue("id", userID);
                 cmd.Parameters.AddWithValue("@deck", deckName);
 
-               /* SqlDataReader reader = cmd.ExecuteScalar(); 
-                while (reader)  
-               */
-                
+                int scalar = cmd.ExecuteNonQuery();
 
+                if (scalar > 0)
+                {
+                    return true;
+                }
             }
 
-            return true;
-
-                
-
-
-            /*
-            using (SqlConnection conn = new SqlConnection(connectionString))
-            {
-                conn.Open();
-
-                SqlCommand cmd = new SqlCommand(sqlAddUser, conn);
-                cmd.Parameters.AddWithValue("@username", username);
-                cmd.Parameters.AddWithValue("@password_hash", hash.Password);
-                cmd.Parameters.AddWithValue("@salt", hash.Salt);
-                cmd.Parameters.AddWithValue("@user_role", role);
-                cmd.ExecuteNonQuery();
-            }
-
-            return GetUser(username);
-            */
-
+            return false;
         }
     }
 }

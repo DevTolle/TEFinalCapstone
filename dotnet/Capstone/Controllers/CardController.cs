@@ -57,5 +57,33 @@ namespace Capstone.Controllers
                 return NotFound();
             }
         }
+        [HttpPost("card")]
+        [Authorize]
+        public IActionResult CreateCard(Card data)
+        {
+            bool created = CardDAO.CreateCard(data);
+            if (created == true)
+            {
+                return StatusCode(201);
+            }
+            else
+            {
+                return NotFound();
+            }
+        }
+        [HttpPut("card/{id}")]
+        [Authorize]
+        public IActionResult UpdateCard(Card data, int id)
+        {
+            Card updated = CardDAO.UpdateCard(data, id);
+            if (updated != null)
+            {
+                return Ok(updated);
+            }
+            else
+            {
+                return NotFound();
+            }
+        }
     }
 }

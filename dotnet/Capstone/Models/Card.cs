@@ -11,6 +11,6 @@ namespace Capstone.Models
         public string Answer { get; set; }
         public int DeckID { get; set; }
         public int UserID { get; set; }
-        public bool isFlipped { get; set; }
+        public bool isFlipped { get; set; } 
     }
 }

@@ -11,5 +11,7 @@ namespace Capstone.DAO
         public Card GetCardById(int cardId);
         public List<Card> GetCardsByDeck(int deckId);
         public List<Card> GetAllCardsForUser(int userID);
+        public bool CreateCard(Card data);
+        public Card UpdateCard(Card data, int id);
     }
 }

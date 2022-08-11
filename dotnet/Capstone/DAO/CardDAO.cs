@@ -13,6 +13,8 @@ namespace Capstone.DAO
         private string getCardCmd = "SELECT c.question, c.answer, c.deck_id FROM card c WHERE c.card_id = @id";
         private string getAllCardsForUser = "SELECT d.deck_id, c.question, c.answer FROM card c INNER JOIN deck d ON d.deck_id = c.deck_id WHERE d.user_id = @id";
         private string getCardsByDeck = "SELECT c.question, c.answer FROM card c WHERE c.deck_id = @id";
+        private string createCardCmd = "INSERT INTO card (question, answer, deck_id) VALUES (@question, @answer, @id)";
+        private string updateCardCmd = "UPDATE card SET question = @question, answer = @answer WHERE card_id = @id";
         public List<Card> GetCardsByDeck(int deckId)
         {
             using (SqlConnection conn = new SqlConnection(connStr))
@@ -74,6 +76,46 @@ namespace Capstone.DAO
                     cards.Add(result);
                 }
                 return cards;
+            }
+        }
+        public bool CreateCard(Card data)
+        {
+            using (SqlConnection conn = new SqlConnection(connStr))
+            {
+                conn.Open();
+                SqlCommand cmd = new SqlCommand(createCardCmd, conn);
+                cmd.Parameters.AddWithValue("@question", data.Question);
+                cmd.Parameters.AddWithValue("@answer", data.Answer);
+                cmd.Parameters.AddWithValue("@id", data.DeckID);
+                int created = cmd.ExecuteNonQuery();
+                if (created > 0)
+                {
+                    return true;
+                }
+                else
+                {
+                    return false;
+                }
+            }
+        }
+
+        public Card UpdateCard(Card data, int id)
+        {
+            using (SqlConnection conn = new SqlConnection(connStr))
+            {
+                conn.Open();
+                SqlCommand cmd = new SqlCommand(updateCardCmd, conn);
+                cmd.Parameters.AddWithValue("@question", data.Question);
+                cmd.Parameters.AddWithValue("@answer", data.Answer);
+                cmd.Parameters.AddWithValue("@id", id);
+                int changed = cmd.ExecuteNonQuery();
+                if (changed > 0)
+                {
+                    return data;
+                } else
+                {
+                    return new Card();
+                }
             }
         }
     }

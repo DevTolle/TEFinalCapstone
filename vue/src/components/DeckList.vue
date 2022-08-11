@@ -1,19 +1,19 @@
 <template>
   <div class="deck">
-    <h3>Decks:</h3>
+    <h3>My Decks:</h3>
     <div 
       v-for="deck of listOfDecks"
       v-bind:key="deck.deckId"
       class="card"
-      style="width: 18rem"
+      
     >
-      <h2 class="card-title">{{ deck.deckName }}</h2>
+      <h4 class="card-title">{{ deck.deckName }}</h4>
       <button
         type="button"
-        class="btn btn-primary"
+        class="btn-primary"
         v-on:click="goToStudySession(deck.deckID)"
       >
-        Start a study session
+        View Flash Card
       </button>
     </div>
   </div>
@@ -49,24 +49,44 @@ export default {
 
 <style>
 .deck{
-  width: 100vw;
+  /* width: 100vw; */
   width: 100%;
+  max-width: 100vw;
 }
 
 .deck > h3 {
-  background-color: #48483A;
+  color: #48483A;
   width:fit-content;
   margin-bottom: 20px;
+  /* flex-grow: 1; */
 }
 
 .card {
+  background: black;
   display:inline-flex;
-  justify-content: space-between;
-  align-content: space-around;
+  /* justify-content: space-between;
+  align-content: space-around; */
   margin: 20px 20px 20px 0px;
+
+  border-radius: 10px;
+  border-color: black;
+  border: 20px 20px 20px 20px;
+  height: 200px;
+  background-color: white;
+  text-align: center;
 
        /* top | right | bottom | left */
 /* margin: 2px 1em 0 auto; */
 }
+.btn {
+  color: white;
+  background-color: black;
+}
+
+.card-title{
+  text-align: center;
+}
+
+
 
 </style>

@@ -30,7 +30,7 @@ export default {
 <style>
 
 .home{
-  background: #eae2b7;
+  background-color:#FAD397;
   padding: 2rem 4rem;
   height: 100%;
   width: 100vw;
@@ -43,13 +43,11 @@ export default {
   display: flex;
   justify-content: center;
   margin-bottom: 4rem;
+  font-family: 'DynaPuff'
 }
 
 .container > .class > h1 {
   background: black;
   margin-bottom: 10px;
-
-
-
 }
 </style>

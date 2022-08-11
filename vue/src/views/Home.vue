@@ -6,7 +6,8 @@
 
     <button v-on:click="goToAddDeck"
         type="button"
-        class="btn btn-primary">
+        class="btn btn-primary"
+        v-if="$store.state.token">
         Add a Deck
       </button>
   </div>

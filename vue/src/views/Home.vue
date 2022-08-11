@@ -4,7 +4,7 @@
     <p>Welcome to QuizProduct!</p>
     <deck-list v-if="$store.state.token" />
 
-    <button
+    <button v-on:click="goToAddDeck"
         type="button"
         class="btn btn-primary">
         Add a Deck
@@ -19,6 +19,11 @@ export default {
   components: {
     DeckList
   },
+  methods: {
+    goToAddDeck(){
+      this.$router.push({ name: "addDeck"});
+    }
+  }
 };
 </script>
 <style>

@@ -42,7 +42,7 @@ export default {
   methods: {
     goToStudySession(deckId) {
       this.$router.push({ name: "getCardsByDeck", params: { id: deckId } });
-    },
+    }
   },
 };
 </script>

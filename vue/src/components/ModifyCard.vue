@@ -1,6 +1,5 @@
 <template>
   <div>
-    <p>modifyacard</p>
     <div id="QADiv">
       <div class="entry-area">
         <label for="question-area">Question</label>
@@ -15,6 +14,7 @@
         required autofocus />
       </div>
     </div>
+    <button v-on:click="submitChanges()">Submit Changes</button>
   </div>
 </template>
 
@@ -30,6 +30,11 @@ export default {
         deckID: 0,
       },
     };
+  },
+  methods: {
+    submitChanges() {
+      CardService.modifyCard(this.card);
+    }
   },
   created() {
     CardService.getCard(this.$route.params.id).then((response) => {
@@ -51,7 +56,8 @@ export default {
 
 .entry-area {
   display: inline-flex;
+  flex-grow: 1;
   flex-direction: column;
-  width: 100%;
+  margin: 0px, 10rem, 0px, 10rem;
 }
 </style>

@@ -31,6 +31,7 @@ export default {
 .home{
   background: #eae2b7;
   padding: 4rem;
+  height: 100%;
 }
 
 .container > .class > h1 {

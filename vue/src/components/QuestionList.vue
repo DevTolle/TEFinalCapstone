@@ -15,7 +15,7 @@
       >
         Flip
       </button>
-      <button v-on:click="goToModifyCard(card.id)">
+      <button v-on:click="goToModifyCard(card.cardId)">
         Edit Card
       </button>
 

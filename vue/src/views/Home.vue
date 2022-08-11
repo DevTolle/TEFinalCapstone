@@ -22,4 +22,8 @@ export default {
 };
 </script>
 <style>
+
+.home{
+  background: #eae2b7;
+}
 </style>

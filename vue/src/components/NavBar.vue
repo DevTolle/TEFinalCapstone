@@ -31,4 +31,17 @@ export default {
 
 <style>
 
+#nav{
+  background: chocolate;
+  padding: 40px;
+
+}
+
+.nav-item {
+  background: black;
+  padding: 10px;
+  font-weight:bold;
+  font-size: 20px;
+}
+
 </style>

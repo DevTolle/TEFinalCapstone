@@ -12,7 +12,7 @@ namespace Capstone.DAO
         private readonly string connStr = "Server=.\\SQLEXPRESS;Database=final_capstone;Trusted_Connection=True;";
         private string getCardCmd = "SELECT c.question, c.answer, c.deck_id FROM card c WHERE c.card_id = @id";
         private string getAllCardsForUser = "SELECT d.deck_id, c.question, c.answer FROM card c INNER JOIN deck d ON d.deck_id = c.deck_id WHERE d.user_id = @id";
-        private string getCardsByDeck = "SELECT c.question, c.answer FROM card c WHERE c.deck_id = @id";
+        private string getCardsByDeck = "SELECT c.question, c.answer, c.card_id FROM card c WHERE c.deck_id = @id";
         private string createCardCmd = "INSERT INTO card (question, answer, deck_id) VALUES (@question, @answer, @id)";
         private string updateCardCmd = "UPDATE card SET question = @question, answer = @answer WHERE card_id = @id";
         public List<Card> GetCardsByDeck(int deckId)
@@ -30,6 +30,7 @@ namespace Capstone.DAO
                     card.DeckID = deckId;
                     card.Question = Convert.ToString(reader["question"]);
                     card.Answer = Convert.ToString(reader["answer"]);
+                    card.CardId = Convert.ToInt32(reader["card_id"]);
                     results.Add(card);
                 }
                 return results;

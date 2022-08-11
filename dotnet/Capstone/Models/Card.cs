@@ -12,5 +12,6 @@ namespace Capstone.Models
         public int DeckID { get; set; }
         public int UserID { get; set; }
         public bool isFlipped { get; set; } 
+        public int CardId { get; set; }
     }
 }

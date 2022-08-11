@@ -29,7 +29,7 @@ export default {
 <style>
 
 .home{
-  background: #eae2b7;
+  background-color:#FAD397;
   padding: 2rem 4rem;
   height: 100%;
   width: 100vw;

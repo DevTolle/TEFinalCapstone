@@ -15,6 +15,10 @@
       >
         Flip
       </button>
+      <button v-on:click="goToModifyCard(card.id)">
+        Edit Card
+      </button>
+
     </div>
     <button v-on:click="goToCreateCard()"
         type="button"
@@ -34,7 +38,10 @@ export default {
   },
   methods: {
     goToCreateCard() {
-      this.$router.push({name: "addCard" , params: {id: this.currentDeck}})
+      this.$router.push({name: "addCard" , params: {id: this.currentDeck}});
+    },
+    goToModifyCard(id) {
+      this.$router.push({name: "modifyCard", params: {id: id}});
     }
   },
   computed: {

@@ -1,7 +1,7 @@
 <template>
   <div id="nav">
     <router-link class="nav-item" v-bind:to="{ name: 'home' }">
-      <i class="fas fa-home"></i>
+      <i class="fa-solid fa-house"></i>
       <!-- This is a font awesome icon -->
       Home
     </router-link>
@@ -9,21 +9,24 @@
       class="nav-item"
       v-bind:to="{ name: 'register' }"
       v-if="!$store.state.token"
-      >&nbsp;|&nbsp;Register</router-link
-    >
+      >
+      <i class="fa-solid fa-cash-register"></i>
+      Register
+      </router-link>
     <router-link
       class="nav-item"
       v-bind:to="{ name: 'login' }"
       v-if="!$store.state.token"
     >
-      &nbsp;|&nbsp;Login
+    <i class="fa-solid fa-right-from-bracket"></i>
+      Login
     </router-link>
     <router-link
       class="nav-item"
       v-bind:to="{ name: 'logout' }"
       v-if="$store.state.token"
     >
-      <i class="fa-light fa-right-to-bracket"></i>
+    <i class="fa-solid fa-right-from-bracket"></i>
       &nbsp;|&nbsp;Logout
     </router-link>
   </div>
@@ -40,7 +43,7 @@ export default {};
 }
 
 .nav-item {
-  background: white;
+  background: black;
   padding: 10px;
   font-weight: bold;
   font-size: 20px;

@@ -1,6 +1,6 @@
 <template>
   <div class="deck">
-    <h3>Decks:</h3>
+    <h3>My Decks:</h3>
     <div 
       v-for="deck of listOfDecks"
       v-bind:key="deck.deckId"
@@ -54,7 +54,7 @@ export default {
 }
 
 .deck > h3 {
-  background-color: #48483A;
+  color: #48483A;
   width:fit-content;
   margin-bottom: 20px;
 }
@@ -64,9 +64,19 @@ export default {
   justify-content: space-between;
   align-content: space-around;
   margin: 20px 20px 20px 0px;
+  border-radius: 10px;
+  border-color: black;
+  border: 20px 20px 20px 20px;
+  height: 200px;
+  background-color: white;
+  text-align: center;
 
        /* top | right | bottom | left */
 /* margin: 2px 1em 0 auto; */
+}
+.btn {
+  color: white;
+  background-color: black;
 }
 
 </style>

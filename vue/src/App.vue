@@ -43,6 +43,7 @@ export default {
   // border: 1rem solid;
   // max-width: vh;
   width: 0rem;
+  display: flex;
 }
 
 @import './styles/colors.scss';

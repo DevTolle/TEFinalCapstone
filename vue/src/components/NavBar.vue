@@ -27,7 +27,7 @@
       v-if="$store.state.token"
     >
     <i class="fa-solid fa-right-from-bracket"></i>
-      &nbsp;|&nbsp;Logout
+      Logout
     </router-link>
   </div>
 </template>
@@ -48,7 +48,10 @@ export default {};
 }
 
 .nav-item {
-  background: black;
+  background: white;
+  color: black;
+  text-decoration: none;
+  text-transform: none;
   padding: 10px;
   font-weight: bold;
   font-size: 20px;

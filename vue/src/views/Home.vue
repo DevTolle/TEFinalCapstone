@@ -42,13 +42,11 @@ export default {
   display: flex;
   justify-content: center;
   margin-bottom: 4rem;
+  font-family: 'DynaPuff'
 }
 
 .container > .class > h1 {
   background: black;
   margin-bottom: 10px;
-
-
-
 }
 </style>

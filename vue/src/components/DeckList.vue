@@ -50,6 +50,6 @@ export default {
 <style>
 .card {
   display: inline-flex;
-  margin-right: 50px;
+  margin: 25px;
 }
 </style>

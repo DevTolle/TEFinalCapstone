@@ -8,7 +8,8 @@ import store from "../store/index";
 import CardList from "../views/CardList.vue"
 import DeckList from "../components/DeckList.vue";
 import QuestionList from "../components/QuestionList.vue"
-import CreateDeck from "../components/CreateDeck"
+import CreateDeck from "../components/CreateDeck.vue"
+import CreateCard from "../components/CreateCard.vue"
 
 Vue.use(Router);
 
@@ -80,6 +81,11 @@ const router = new Router({
       path: "/deck/add",
       name: "addDeck",
       component: CreateDeck
+    },
+    {
+      path: "/deck/add/:id",
+      name: "addCard",
+      component: CreateCard
     }
   ],
 });

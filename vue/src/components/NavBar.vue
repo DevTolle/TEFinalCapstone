@@ -32,8 +32,9 @@ export default {
 <style>
 
 #nav{
-  background: chocolate;
-  padding: 4rem;
+  background: #48483A;
+  padding: 2rem;
+  padding-left: 4rem;
 
 }
 

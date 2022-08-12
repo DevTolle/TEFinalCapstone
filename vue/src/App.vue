@@ -38,6 +38,13 @@ export default {
   overflow: hidden;
 }
 
+.form {
+  max-width: 500px;
+  margin: auto;
+  background: white;
+  padding: 10px;
+  overflow: hidden;
+}
 @import './styles/colors.scss';
 
 // Import the bootstrap styles. If you want to override Bootstrap colors, it needs to happen above this line

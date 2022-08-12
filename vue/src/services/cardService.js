@@ -14,10 +14,11 @@ export default {
     },
 
     addCardToDeck(card) {
-        return axios.post('card', card)
+        return axios.post('card', card);
     },
 
     modifyCard(card) {
-        return axios.put('card', card)
+        console.log(card.id);
+        return axios.put(`card/${card.cardId}`, card);
     }
 }

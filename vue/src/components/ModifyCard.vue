@@ -4,13 +4,13 @@
     <div id="QADiv">
       <div class="entry-area">
         <label for="question-area">Question</label>
-        <textarea rows="10" max-length="100" v-model="card.question"
+        <textarea rows="3" maxlength="100" v-model="card.question"
         id="question-area" type="text-field" class="form-control"
         placeholder="Question" required autofocus />
       </div>
       <div class="entry-area">
         <label for="answer-area">Answer</label>
-        <textarea rows="10" maxlength="150" v-model="card.answer"
+        <textarea rows="3" maxlength="150" v-model="card.answer"
         id="question-area" type="text" class="form-control" placeholder="Answer"
         required autofocus />
       </div>
@@ -41,7 +41,7 @@ export default {
     CardService.getCard(this.$route.params.id).then((response) => {
       if (response.status == 200) {
         this.card = response.data;
-        this.card.cardId = this.$route.params.id;
+        this.card.cardId = parseInt(this.$route.params.id);
       }
     });
   },

@@ -80,6 +80,7 @@ export default {
 .btn {
   color: white;
   background-color: black;
+  margin: 10px 10px 10px 10px;
 }
 
 .card-title{

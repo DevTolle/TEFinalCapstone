@@ -66,8 +66,7 @@ export default {
 <style>
 
 .card{
-    background-color: rgb(233, 224, 224);
-    padding: 10rem;
+    background-color: chocolate;
 }
 
 </style>

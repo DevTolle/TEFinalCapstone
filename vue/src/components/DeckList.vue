@@ -13,7 +13,7 @@
         class="btn"
         v-on:click="goToStudySession(deck.deckID)"
       >
-        View Flash Card
+        View Deck
       </button>
     </div>
   </div>
@@ -65,13 +65,12 @@ export default {
   background: black;
   display:inline-flex;
   justify-content: space-between;
-  align-content: space-around; 
   margin: 20px 20px 20px 20px;
   border-radius: 10px;
   border-color: black;
   border: 20px 20px 20px 20px;
-  height: 200px;
-  max-width: 200px;
+  height: 300px;
+  max-width: max-content;
   background-color: white;
   text-align: center;
 
@@ -85,6 +84,8 @@ export default {
 
 .card-title{
   text-align: center;
+  margin: 20px 20px 20px 20px;
+
 }
 
 

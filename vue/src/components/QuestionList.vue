@@ -6,8 +6,8 @@
       class="card"
       style="width: 18rem"
     >
-      <h2 class="card-title" v-if="!card.isFlipped">{{ card.question }}</h2>
-      <h4 class="card-text" v-if="card.isFlipped">{{ card.answer }}</h4>
+      <h2 class="card-title" v-show="!card.isFlipped">{{ card.question }}</h2>
+      <h4 class="card-text" v-show="card.isFlipped">{{ card.answer }}</h4>
       <div id="buttons">
         <button
           type="button"
@@ -63,5 +63,9 @@ export default {
   display: inline-flex;
   justify-content: space-around;
   align-content: center;
+  width: fit-content;
+}
+.card {
+  position: relative;
 }
 </style>

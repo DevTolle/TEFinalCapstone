@@ -1,5 +1,6 @@
 <template>
   <div class=form-container>
+    <form v-on:submit.prevent="submitDeck('name')">
     <h1>Add A Deck</h1>
     <input
       type="text"
@@ -9,7 +10,8 @@
       required
       autofocus
     />
-    <button v-on:click="submitDeck('name')">Submit</button>
+    <input type="submit" value="Submit" />
+    </form>
   </div>
 </template>
 

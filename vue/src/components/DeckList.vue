@@ -10,7 +10,7 @@
       <h4 class="card-title">{{ deck.deckName }}</h4>
       <button
         type="button"
-        class="btn-primary"
+        class="btn"
         v-on:click="goToStudySession(deck.deckID)"
       >
         View Flash Card
@@ -66,11 +66,12 @@ export default {
   display:inline-flex;
   justify-content: space-between;
   align-content: space-around; 
-  margin: 20px 20px 20px 0px;
+  margin: 20px 20px 20px 20px;
   border-radius: 10px;
   border-color: black;
   border: 20px 20px 20px 20px;
   height: 200px;
+  max-width: 200px;
   background-color: white;
   text-align: center;
 

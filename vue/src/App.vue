@@ -43,7 +43,6 @@ export default {
   margin: auto;
   background: white;
   padding: 10px;
-  overflow: auto;
 }
 @import './styles/colors.scss';
 

@@ -37,7 +37,7 @@ export default {
   methods: {
     submitChanges() {
       CardService.modifyCard(this.card);
-      this.$router.push({ name: "displayDeckList", params: {id: this.card.deckID}})
+      this.$router.push({ name: "getCardsByDeck", params: {id: this.card.deckID}})
     }
   },
   created() {

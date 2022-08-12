@@ -8,7 +8,6 @@
     >
       <h2 class="card-title" v-show="!card.isFlipped">{{ card.question }}</h2>
       <h4 class="card-text" v-show="card.isFlipped">{{ card.answer }}</h4>
-      <div id="buttons">
         <button
           type="button"
           class="btn"
@@ -20,7 +19,6 @@
         <button v-on:click="goToModifyCard(card.cardId)" class="btn" id="edit">
           Edit Card
         </button>
-      </div>
     </div>
     <button v-on:click="goToCreateCard()" type="button" class="btn">
       Add a Question
@@ -59,13 +57,7 @@ export default {
 };
 </script>
 <style>
-#buttons {
-  display: inline-flex;
-  justify-content: space-around;
-  align-content: center;
-  width: fit-content;
-}
 .card {
-  position: relative;
+ 
 }
 </style>

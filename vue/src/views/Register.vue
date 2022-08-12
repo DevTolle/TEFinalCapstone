@@ -1,7 +1,7 @@
 <template>
   <div id="register" class="text-center">
     <form class="form-register" @submit.prevent="register">
-      <h1 class="h3 mb-3 font-weight-normal">Create Account</h1>
+      <h1 class="h3 mb-3 font-weight-bold">Create Account</h1>
       <div class="alert alert-danger" role="alert" v-if="registrationErrors">
         {{ registrationErrorMsg }}
       </div>
@@ -34,7 +34,7 @@
           required />
       </div>
       <div class="form-group">
-        <router-link :to="{ name: 'login' }">Have an account?</router-link>
+        <p><i>Already have an account? <router-link :to="{ name: 'login' }">Sign in</router-link></i></p>
       </div>
       <button class="btn btn-primary" type="submit">
         Create Account

@@ -93,17 +93,13 @@ export default {
   text-align: center;
   align-items: center;
 }
-
 .card-title{
   text-align: center;
   margin: 20px 20px 20px 20px;
-
 }
 
 .btn-description{
   display: block;
 }
-
-
 
 </style>

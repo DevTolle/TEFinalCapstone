@@ -34,7 +34,6 @@ export default {
   padding: 2rem 4rem;
   height: 100%;
   width: 100vw;
-  width: 100%;
   /* margin: 4rem; */
 
 }

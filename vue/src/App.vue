@@ -26,6 +26,8 @@ export default {
 .vsc-initialized{
   background: rgb(132, 128, 136);
   height: 100%;
+  // height: 100vh;
+  overflow: hidden;
   
 }
 

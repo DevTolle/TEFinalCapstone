@@ -68,19 +68,16 @@ export default {
 </script>
 
 
-<style >
+<style scoped>
 
 .card-holder{
   display: flex;
   justify-content: space-evenly;
+  min-width: fit-content;
 }
-
 
 .add-card-btn{
   display: flex;
   justify-content: center;
 }
-
-
-
 </style>

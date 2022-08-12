@@ -1,25 +1,27 @@
 <template>
   <div>
-    <div class="form-container">
-      <h1>Add Card</h1>
-      <label for="question">Question</label>
-      <input
-        type="text"
-        placeholder="Question"
-        id="question"
-        name="question"
-        v-model="card.Question"
-      />
-      <label for="answer">Answer</label>
-      <input
-        type="text"
-        placeholder="Answer"
-        id="answer"
-        name="answer"
-        v-model="card.Answer"
-      />
-      <button v-on:click="submitCard()">Submit</button>
-    </div>
+    <form>
+      <div class="form-container">
+        <h1>Add Card</h1>
+        <label for="question">Question</label>
+        <input
+          type="text"
+          placeholder="Question"
+          id="question"
+          name="question"
+          v-model="card.Question"
+        />
+        <label for="answer">Answer</label>
+        <input
+          type="text"
+          placeholder="Answer"
+          id="answer"
+          name="answer"
+          v-model="card.Answer"
+        />
+        <input type="submit" value="Submit" />
+      </div>
+    </form>
   </div>
 </template>
 

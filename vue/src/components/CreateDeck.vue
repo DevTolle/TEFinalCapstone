@@ -1,7 +1,8 @@
 <template>
   <div class=form-container>
     <form v-on:submit.prevent="submitDeck('name')">
-    <h1>Add A Deck</h1>
+      <div class="form">
+    <h1 id="title">Add A Deck</h1>
     <input
       type="text"
       class="form-control"
@@ -10,7 +11,8 @@
       required
       autofocus
     />
-    <input type="submit" value="Submit" />
+    <input id="submit" type="submit" value="Submit" />
+    </div>
     </form>
   </div>
 </template>
@@ -44,4 +46,19 @@ export default {
 </script>
 
 <style>
+.form {
+  text-align: center;
+}
+#submit {
+  margin-bottom: 20px;
+  margin-top: 20px;
+}
+#title {
+  margin-bottom: 20px;
+}
+.form-control {
+  margin-top: 20px;
+  margin-bottom: 20px;
+  text-align: center;
+}
 </style>

@@ -27,7 +27,7 @@ export default {
   background: rgb(132, 128, 136);
   height: 100%;
   // height: 100vh;
-  overflow: hidden;
+  overflow: auto;
   
 }
 
@@ -35,7 +35,7 @@ export default {
   background-color:#FAD397;
   height: 100vh;
   width: 100vw;
-  overflow: hidden;
+  overflow: auto;
 }
 
 .form-container {
@@ -43,16 +43,6 @@ export default {
   margin: auto;
   background: white;
   padding: 10px;
-  overflow: hidden;
-  height: 100vw;
-}
-
-.form-container > button {
-  color: white;
-  background-color: black;
-  margin: 1em;
-  text-align: center;
-  align-items: center;
 }
 @import './styles/colors.scss';
 

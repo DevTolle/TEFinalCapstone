@@ -38,7 +38,7 @@ export default {
   overflow: hidden;
 }
 
-.form {
+.form-container {
   max-width: 500px;
   margin: auto;
   background: white;

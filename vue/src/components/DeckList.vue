@@ -1,6 +1,6 @@
 <template>
   <div >
-
+    <div class="main">
     <h3 class="btn-description">My Decks:</h3>
     <button v-on:click="goToAddDeck"
         type="button"
@@ -8,6 +8,8 @@
         v-if="$store.state.token">
         Add a Deck
     </button>
+    </div>
+    <br />
     <div 
       v-for="deck of listOfDecks"
       v-bind:key="deck.deckId"
@@ -101,6 +103,12 @@ export default {
 
 .btn-description{
   display: block;
+}
+.main {
+  display: inline-flex;
+  vertical-align: middle;
+  justify-content: center;
+  align-items: center;
 }
 
 

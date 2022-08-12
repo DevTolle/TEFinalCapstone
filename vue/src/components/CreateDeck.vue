@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div class=form-container>
     <h1>Add A Deck</h1>
     <input
       type="text"

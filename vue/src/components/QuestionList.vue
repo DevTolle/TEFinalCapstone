@@ -6,25 +6,23 @@
       class="card"
       style="width: 18rem"
     >
-      <div class="card-body d-flex flex-column">
-        <h2 class="card-title" v-if="!card.isFlipped">{{ card.question }}</h2>
-        <h4 class="card-text" v-if="card.isFlipped">{{ card.answer }}</h4>
+      <h2 class="card-title" v-if="!card.isFlipped">{{ card.question }}</h2>
+      <h4 class="card-text" v-if="card.isFlipped">{{ card.answer }}</h4>
+      <div id="buttons">
         <button
           type="button"
-          class="btn btn-primary mt-auto"
+          class="btn"
+          id="flip"
           v-on:click="card.isFlipped = !card.isFlipped"
         >
           Flip
         </button>
-        <button
-          v-on:click="goToModifyCard(card.cardId)"
-          class="btn btn-secondary mt-auto"
-        >
+        <button v-on:click="goToModifyCard(card.cardId)" class="btn" id="edit">
           Edit Card
         </button>
       </div>
     </div>
-    <button v-on:click="goToCreateCard()" type="button" class="btn btn-primary">
+    <button v-on:click="goToCreateCard()" type="button" class="btn">
       Add a Question
     </button>
   </div>
@@ -61,4 +59,15 @@ export default {
 };
 </script>
 <style scoped>
+#buttons {
+  display: inline-flex;
+  justify-content: space-around;
+  align-content: center;
+}
+#flip {
+ 
+}
+#edit {
+ 
+}
 </style>

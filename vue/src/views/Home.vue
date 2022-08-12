@@ -4,12 +4,12 @@
     <!-- <p>Welcome to QuizProduct!</p> -->
     <deck-list v-if="$store.state.token" />
 
-    <button v-on:click="goToAddDeck"
+    <!-- <button v-on:click="goToAddDeck"
         type="button"
-        class="btn btn-primary"
+        class="btn-primary"
         v-if="$store.state.token">
         Add a Deck
-      </button>
+      </button> -->
   </div>
 </template>
 
@@ -20,11 +20,11 @@ export default {
   components: {
     DeckList
   },
-  methods: {
-    goToAddDeck(){
-      this.$router.push({ name: "addDeck"});
-    }
-  }
+  // methods: {
+  //   goToAddDeck(){
+  //     this.$router.push({ name: "addDeck"});
+  //   }
+  // }
 };
 </script>
 <style>
@@ -33,8 +33,11 @@ export default {
   background-color:#FAD397;
   padding: 2rem 4rem;
   height: 100%;
+  
   width: 100vw;
   /* margin: 4rem; */
+  overflow: hidden;
+
 
 }
 

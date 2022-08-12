@@ -1,6 +1,12 @@
 <template>
-  <div class="deck">
-    <h3>My Decks:</h3>
+  <div >
+    <h3 class="btn-description">My Decks:</h3>
+    <button v-on:click="goToAddDeck"
+        type="button"
+        class="btn btn-primary btn-description"  
+        v-if="$store.state.token">
+        Add a Deck
+      </button>
     <div 
       v-for="deck of listOfDecks"
       v-bind:key="deck.deckId"
@@ -42,8 +48,12 @@ export default {
   methods: {
     goToStudySession(deckId) {
       this.$router.push({ name: "getCardsByDeck", params: { id: deckId } });
+    },
+
+     goToAddDeck(){
+      this.$router.push({ name: "addDeck"});
     }
-  },
+  }
 };
 </script>
 
@@ -65,7 +75,7 @@ export default {
   background: black;
   display:inline-flex;
   justify-content: space-between;
-  margin: 20px 20px 20px 20px;
+  margin: 20px 20px 20px 0px;
   border-radius: 10px;
   border-color: black;
   border: 20px 20px 20px 20px;
@@ -74,19 +84,24 @@ export default {
   background-color: white;
   text-align: center;
 
-       /* top | right | bottom | left */
-/* margin: 2px 1em 0 auto; */
+
 }
 .btn {
   color: white;
   background-color: black;
-  margin: 10px 10px 10px 10px;
+  margin: 1em;
+  text-align: center;
+  align-items: center;
 }
 
 .card-title{
   text-align: center;
   margin: 20px 20px 20px 20px;
 
+}
+
+.btn-description{
+  display: block;
 }
 
 

@@ -1,9 +1,12 @@
 <template>
-  <div>
+  <div class="add-card-body">
+    <button v-on:click="goToCreateCard()" type="button" class="btn add-card-btn">
+      Add a Card
+    </button>
     <div
       v-for="card of cardsByDeck"
       v-bind:key="card.id"
-      class="card"
+      class="card card-detail"
       style="width: 18rem"
     >
       <h2 class="card-title" v-show="!card.isFlipped">{{ card.question }}</h2>
@@ -20,9 +23,6 @@
           Edit Card
         </button>
     </div>
-    <button v-on:click="goToCreateCard()" type="button" class="btn">
-      Add a Card
-    </button>
   </div>
 </template>
 
@@ -56,6 +56,20 @@ export default {
   },
 };
 </script>
-<style>
 
+
+<style >
+
+.add-card-body{
+  padding: 5rem 40rem;
+}
+
+.card-detail{
+  background-color: blue;
+}
+
+.add-card-btn{
+  display: block;
+  /* padding: 5rem 40em; */
+}
 </style>

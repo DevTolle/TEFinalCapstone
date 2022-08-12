@@ -2,7 +2,7 @@
   <div>
       <h1>Card</h1>
       <div class="card">
-          <p>Question: {{this.card.question}}</p>
+          <p>{{this.card.question}}</p>
           <button v-on:click="displayAnswer">Show Answer</button>
           <p v-if="isShown">{{card.answer}}</p>
       </div>

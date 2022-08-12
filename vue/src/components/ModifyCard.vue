@@ -1,6 +1,6 @@
 <template>
   <div>
-    <p>modifyacard</p>
+    <h1>Edit Card</h1>
     <div id="QADiv">
       <div class="entry-area">
         <label for="question-area">Question</label>

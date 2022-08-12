@@ -6,25 +6,27 @@
       class="card"
       style="width: 18rem"
     >
-      <h2 class="card-title" v-if="!card.isFlipped">Question: {{ card.question }}</h2>
-      <h4 class="card-text" v-if="card.isFlipped">Answer: {{ card.answer }}</h4>
-      <button
-        type="button"
-        class="btn btn-primary"
-        v-on:click="card.isFlipped = !card.isFlipped"
-      >
-        Flip
-      </button>
-      <button v-on:click="goToModifyCard(card.cardId)">
-        Edit Card
-      </button>
-
+      <div class="card-body d-flex flex-column">
+        <h2 class="card-title" v-if="!card.isFlipped">{{ card.question }}</h2>
+        <h4 class="card-text" v-if="card.isFlipped">{{ card.answer }}</h4>
+        <button
+          type="button"
+          class="btn btn-primary mt-auto"
+          v-on:click="card.isFlipped = !card.isFlipped"
+        >
+          Flip
+        </button>
+        <button
+          v-on:click="goToModifyCard(card.cardId)"
+          class="btn btn-secondary mt-auto"
+        >
+          Edit Card
+        </button>
+      </div>
     </div>
-    <button v-on:click="goToCreateCard()"
-        type="button"
-        class="btn btn-primary">
-        Add a Question
-      </button>
+    <button v-on:click="goToCreateCard()" type="button" class="btn btn-primary">
+      Add a Question
+    </button>
   </div>
 </template>
 
@@ -38,16 +40,16 @@ export default {
   },
   methods: {
     goToCreateCard() {
-      this.$router.push({name: "addCard" , params: {id: this.currentDeck}});
+      this.$router.push({ name: "addCard", params: { id: this.currentDeck } });
     },
     goToModifyCard(id) {
-      this.$router.push({name: "modifyCard", params: {id: id}});
-    }
+      this.$router.push({ name: "modifyCard", params: { id: id } });
+    },
   },
   computed: {
-    currentDeck () {
+    currentDeck() {
       return this.$route.params.id;
-    }
+    },
   },
   created() {
     CardService.getCardsByDeck(this.$route.params.id).then((response) => {
@@ -59,4 +61,6 @@ export default {
 };
 </script>
 <style scoped>
+.btn {
+}
 </style>

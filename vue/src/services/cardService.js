@@ -15,5 +15,9 @@ export default {
 
     addCardToDeck(card) {
         return axios.post('card', card)
+    },
+
+    modifyCard(card) {
+        return axios.put('card', card)
     }
 }

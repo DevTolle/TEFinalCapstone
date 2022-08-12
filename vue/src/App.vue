@@ -33,6 +33,7 @@ export default {
   height: 100vh;
   width: 100vw;
   overflow: hidden;
+  max-width: max-content;
   
 }
 

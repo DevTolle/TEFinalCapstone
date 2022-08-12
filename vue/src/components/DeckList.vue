@@ -1,12 +1,13 @@
 <template>
   <div >
+
     <h3 class="btn-description">My Decks:</h3>
     <button v-on:click="goToAddDeck"
         type="button"
         class="btn btn-primary btn-description"  
         v-if="$store.state.token">
         Add a Deck
-      </button>
+    </button>
     <div 
       v-for="deck of listOfDecks"
       v-bind:key="deck.deckId"
@@ -101,5 +102,9 @@ export default {
 .btn-description{
   display: block;
 }
+
+
+
+
 
 </style>

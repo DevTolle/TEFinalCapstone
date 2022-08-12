@@ -112,5 +112,6 @@ export default {
   vertical-align: middle;
   justify-content: center;
   align-items: center;
+ 
 }
 </style>

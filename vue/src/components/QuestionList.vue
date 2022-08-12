@@ -21,7 +21,7 @@
         </button>
     </div>
     <button v-on:click="goToCreateCard()" type="button" class="btn">
-      Add a Question
+      Add a Card
     </button>
   </div>
 </template>

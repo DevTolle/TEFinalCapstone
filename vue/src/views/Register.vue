@@ -93,4 +93,16 @@ export default {
 };
 </script>
 
-<style></style>
+<style scoped>
+
+#register {
+  background: #FAD397;
+  width: 100vw;
+  height: 100vh;
+}
+
+.form-register{
+  padding: 5rem 40rem;
+}
+
+</style>

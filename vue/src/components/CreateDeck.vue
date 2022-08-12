@@ -7,6 +7,7 @@
       type="text"
       class="form-control"
       placeholder="Deck Name"
+      maxlength="50"
       v-model="deck.DeckName"
       required
       autofocus

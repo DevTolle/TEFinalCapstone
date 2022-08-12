@@ -1,28 +1,38 @@
 <template>
   <div class="add-card-body">
-    <button v-on:click="goToCreateCard()" type="button" class="btn add-card-btn">
-      Add a Card
-    </button>
-    <div
-      v-for="card of cardsByDeck"
-      v-bind:key="card.id"
-      class="card card-detail"
-      style="width: 18rem"
-    >
-      <h2 class="card-title" v-show="!card.isFlipped">{{ card.question }}</h2>
-      <h4 class="card-text" v-show="card.isFlipped">{{ card.answer }}</h4>
-        <button
-          type="button"
-          class="btn"
-          id="flip"
-          v-on:click="card.isFlipped = !card.isFlipped"
-        >
-          Flip
-        </button>
-        <button v-on:click="goToModifyCard(card.cardId)" class="btn" id="edit">
-          Edit Card
-        </button>
+
+    <div class="add-card-btn">
+      <button v-on:click="goToCreateCard()" type="button" class="btn ">
+        Add a Card
+      </button>
     </div>
+
+
+    <div class="card-holder">
+      <div
+        v-for="card of cardsByDeck"
+        v-bind:key="card.id"
+        class="card card-detail"
+        style="width: 18rem"
+      >
+        <h2 class="card-title" v-show="!card.isFlipped">{{ card.question }}</h2>
+        <h4 class="card-text" v-show="card.isFlipped">{{ card.answer }}</h4>
+          <button
+            type="button"
+            class="btn"
+            id="flip"
+            v-on:click="card.isFlipped = !card.isFlipped"
+          >
+            Flip
+          </button>
+          <button v-on:click="goToModifyCard(card.cardId)" class="btn" id="edit">
+            Edit Card
+          </button>
+      </div>
+    </div>
+
+
+
   </div>
 </template>
 
@@ -60,16 +70,17 @@ export default {
 
 <style >
 
-.add-card-body{
-  padding: 5rem 40rem;
+.card-holder{
+  display: flex;
+  justify-content: space-evenly;
 }
 
-.card-detail{
-  background-color: blue;
-}
 
 .add-card-btn{
-  display: block;
-  /* padding: 5rem 40em; */
+  display: flex;
+  justify-content: center;
 }
+
+
+
 </style>

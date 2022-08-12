@@ -1,23 +1,40 @@
 <template>
   <div class="background">
-    <div class="form-container">
-      <h1>Edit Card</h1>
-      <div>
-        <label for="question-area">Question</label>
-        <textarea rows="3" maxlength="100" v-model="card.question"
-        id="question-area" type="text-field" class="form-control"
-        placeholder="Question" required autofocus />
-      </div>
-      <div class="entry-area">
-        <label for="answer-area">Answer</label>
-        <textarea rows="3" maxlength="150" v-model="card.answer"
-        id="question-area" type="text" class="form-control" placeholder="Answer"
-        required autofocus />
-      </div>
+    <form v-on:submit="submitChanges()">
+      <div class="form-container">
+        <h1>Edit Card</h1>
+        <div>
+          <label for="question-area">Question</label>
+          <textarea
+            rows="3"
+            maxlength="100"
+            v-model="card.question"
+            id="question-area"
+            type="text-field"
+            class="form-control"
+            placeholder="Question"
+            required
+            autofocus
+          />
+        </div>
+        <div class="entry-area">
+          <label for="answer-area">Answer</label>
+          <textarea
+            rows="3"
+            maxlength="150"
+            v-model="card.answer"
+            id="question-area"
+            type="text"
+            class="form-control"
+            placeholder="Answer"
+            required
+            autofocus
+          />
+        </div>
 
-      <button v-on:click="submitChanges()">Submit Changes</button>
-    </div>
-    
+        <input type="submit" value="Submit" />
+      </div>
+    </form>
   </div>
 </template>
 
@@ -37,8 +54,11 @@ export default {
   methods: {
     submitChanges() {
       CardService.modifyCard(this.card);
-      this.$router.push({ name: "getCardsByDeck", params: {id: this.card.deckID}})
-    }
+      this.$router.push({
+        name: "getCardsByDeck",
+        params: { id: this.card.deckID },
+      });
+    },
   },
   created() {
     CardService.getCard(this.$route.params.id).then((response) => {
@@ -51,7 +71,8 @@ export default {
 };
 </script>
 
-<style>/*
+<style>
+/*
 #QADiv {
   display: inline-flex;
   justify-content: space-around;
@@ -66,9 +87,8 @@ export default {
 }
 */
 
-
 .background {
-  background-color: #FAD397;
+  background-color: #fad397;
   height: 100%;
   overflow: hidden;
 }

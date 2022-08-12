@@ -1,6 +1,6 @@
 <template>
   <div class="background">
-    <div class="form">
+    <div class="form-container">
       <h1>Edit Card</h1>
       <div>
         <label for="question-area">Question</label>
@@ -65,13 +65,7 @@ export default {
   margin: 0px, 10rem, 0px, 10rem;
 }
 */
-.form {
-  max-width: 500px;
-  margin: auto;
-  background: white;
-  padding: 10px;
-  overflow: hidden;
-}
+
 
 .background {
   background-color: #FAD397;

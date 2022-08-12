@@ -1,6 +1,6 @@
 <template>
   <div>
-    <div class="form">
+    <div class="form-container">
       <h1>Add Card</h1>
       <label for="question">Question</label>
       <input

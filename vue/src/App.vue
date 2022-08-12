@@ -27,7 +27,7 @@ export default {
   background: rgb(132, 128, 136);
   height: 100%;
   // height: 100vh;
-  overflow: hidden;
+  overflow: auto;
   
 }
 
@@ -35,7 +35,7 @@ export default {
   background-color:#FAD397;
   height: 100vh;
   width: 100vw;
-  overflow: hidden;
+  overflow: auto;
 }
 
 .form-container {
@@ -43,7 +43,7 @@ export default {
   margin: auto;
   background: white;
   padding: 10px;
-  overflow: hidden;
+  overflow: auto;
 }
 @import './styles/colors.scss';
 

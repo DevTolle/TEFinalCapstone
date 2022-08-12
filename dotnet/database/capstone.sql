@@ -52,6 +52,3 @@ INSERT INTO card (answer, deck_id, question) VALUES ('Another answer', 2, 'Anoth
 INSERT INTO card (answer, deck_id, question) VALUES ('This is an admins answer', 3, 'This is an admins Question');
 INSERT INTO card (answer, deck_id, question) VALUES ('Batman', 5, 'What man?');
 INSERT INTO card (answer, deck_id, question) VALUES ('I''m not', 4, 'Why are you nervous?');
-GO
-
-select * from deck

@@ -85,3 +85,16 @@ export default {
   },
 };
 </script>
+
+
+<style scoped>
+#login{
+  background: #FAD397;
+  width: 100vw;
+  height: 100vh;
+}
+
+.form-signin{
+   padding: 5rem 40rem;
+}
+</style>

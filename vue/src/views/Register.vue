@@ -93,4 +93,34 @@ export default {
 };
 </script>
 
-<style></style>
+<style scoped>
+
+/* .vsc-initialized{
+  background: blue;
+  height: 100%;
+  width: 100%;
+
+}
+
+#app {
+  background: chocolate;
+  position: absolute;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+  max-width: max-content;
+  
+} */
+
+#register {
+  background: #FAD397;
+  width: 100vw;
+  height: 100vh;
+  align-content: center;  
+}
+
+.form-register{
+  padding: 5rem 40rem;
+}
+
+</style>

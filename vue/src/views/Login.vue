@@ -1,7 +1,7 @@
 <template>
   <div id="login" class="text-center">
     <form class="form-signin" @submit.prevent="login">
-      <h1 class="h3 mb-3 font-weight-normal">Please Sign In</h1>
+      <h1 class="h3 mb-3 font-weight-bold">Please Sign In</h1>
       <div class="alert alert-danger" role="alert" v-if="invalidCredentials">
         Invalid username and password!
       </div>
@@ -36,7 +36,7 @@
           required />
       </div>
       <div class="form-group">
-        <router-link :to="{ name: 'register' }">Need an account?</router-link>
+        <p><i>Need an account? <router-link :to="{ name: 'register' }">Register</router-link></i></p>
       </div>
       <button class="btn btn-primary" type="submit">Sign in</button>
     </form>

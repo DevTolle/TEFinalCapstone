@@ -58,16 +58,10 @@ export default {
   },
 };
 </script>
-<style scoped>
+<style>
 #buttons {
   display: inline-flex;
   justify-content: space-around;
   align-content: center;
-}
-#flip {
- 
-}
-#edit {
- 
 }
 </style>

@@ -82,13 +82,8 @@ export default {
   background-color: black;
   margin: 10px 10px 10px 10px;
 }
-
 .card-title{
   text-align: center;
   margin: 20px 20px 20px 20px;
-
 }
-
-
-
 </style>

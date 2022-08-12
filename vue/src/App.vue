@@ -32,18 +32,6 @@ export default {
 #app {
   height: 100vh;
   width: 100vw;
-  overflow: hidden;
-  max-width: max-content;
-  
-}
-
-.container{
-  background: #84a98c;
-  border: 4mm ridge rgba(211, 220, 50, .6);
-  // border: 1rem solid;
-  // max-width: vh;
-  width: 0rem;
-  display: flex;
 }
 
 @import './styles/colors.scss';

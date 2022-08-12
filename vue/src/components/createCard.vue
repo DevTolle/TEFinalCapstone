@@ -1,27 +1,27 @@
 <template>
   <div>
-    <form>
-      <div class="form-container">
-        <h1>Add Card</h1>
-        <label for="question">Question</label>
-        <input
-          type="text"
-          placeholder="Question"
-          id="question"
-          name="question"
-          v-model="card.Question"
-        />
-        <label for="answer">Answer</label>
-        <input
-          type="text"
-          placeholder="Answer"
-          id="answer"
-          name="answer"
-          v-model="card.Answer"
-        />
-        <input type="submit" value="Submit" />
+    <div class="form-container">
+      <h1 id="title">Add Card</h1>
+      <div class="form">
+      <input
+        type="text"
+        placeholder="Question"
+        id="question"
+        name="question"
+        v-model="card.Question"
+      />
+      <br />
+      <input
+        type="text"
+        placeholder="Answer"
+        id="answer"
+        name="answer"
+        v-model="card.Answer"
+      />
+      <br />
+      <button id="submitbutton" v-on:click="submitCard()">Submit</button>
       </div>
-    </form>
+    </div>
   </div>
 </template>
 
@@ -54,4 +54,27 @@ export default {
 </script>
 
 <style>
+#title {
+  text-align: center;
+}
+.form {
+  text-align: center;
+}
+.form-container {
+  vertical-align: middle;
+  height: fit-content;
+}
+
+#question {
+  margin-bottom: 20px;
+  text-align: left;
+}
+#answer {
+  margin-bottom: 20px;
+  text-align: left;
+}
+#submitbutton {
+  margin-bottom: 10px;
+  text-align: center;
+}
 </style>

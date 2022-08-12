@@ -30,13 +30,9 @@ export default {
 <style>
 
 .home{
-  background-color:#FAD397;
   padding: 2rem 4rem;
-  height: 100%;
-  
-  width: 100vw;
-  /* margin: 4rem; */
-  overflow: hidden;
+  /* height: 100%;
+  width: 100vw; */
 
 
 }

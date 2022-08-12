@@ -32,8 +32,10 @@ export default {
 }
 
 #app {
+  background-color:#FAD397;
   height: 100vh;
   width: 100vw;
+  overflow: hidden;
 }
 
 @import './styles/colors.scss';

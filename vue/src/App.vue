@@ -44,6 +44,15 @@ export default {
   background: white;
   padding: 10px;
   overflow: hidden;
+  height: 100vw;
+}
+
+.form-container > button {
+  color: white;
+  background-color: black;
+  margin: 1em;
+  text-align: center;
+  align-items: center;
 }
 @import './styles/colors.scss';
 

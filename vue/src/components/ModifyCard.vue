@@ -1,5 +1,4 @@
 <template>
-  <div class="background">
     <form v-on:submit="submitChanges()">
       <div class="form-container">
         <h1>Edit Card</h1>
@@ -31,11 +30,12 @@
             autofocus
           />
         </div>
-
         <input type="submit" value="Submit" />
+        
       </div>
+      
     </form>
-  </div>
+
 </template>
 
 <script>

@@ -1,8 +1,9 @@
 <template>
-  <div>
-    <h1>Edit Card</h1>
-    <div id="QADiv">
-      <div class="entry-area">
+  <div class="background">
+    
+    <div class="content">
+      <h1>Edit Card</h1>
+      <div>
         <label for="question-area">Question</label>
         <textarea rows="3" maxlength="100" v-model="card.question"
         id="question-area" type="text-field" class="form-control"
@@ -14,8 +15,10 @@
         id="question-area" type="text" class="form-control" placeholder="Answer"
         required autofocus />
       </div>
+
+      <button v-on:click="submitChanges()">Submit Changes</button>
     </div>
-    <button v-on:click="submitChanges()">Submit Changes</button>
+    
   </div>
 </template>
 
@@ -35,6 +38,7 @@ export default {
   methods: {
     submitChanges() {
       CardService.modifyCard(this.card);
+      this.$router.push({ name: "displayDeckList", params: {id: this.card.deckID}})
     }
   },
   created() {
@@ -48,7 +52,7 @@ export default {
 };
 </script>
 
-<style>
+<style>/*
 #QADiv {
   display: inline-flex;
   justify-content: space-around;
@@ -60,5 +64,17 @@ export default {
   flex-grow: 1;
   flex-direction: column;
   margin: 0px, 10rem, 0px, 10rem;
+}
+*/
+.content {
+  max-width: 500px;
+  margin: auto;
+  background: white;
+  padding: 10px;
+}
+
+.background {
+  background-color: #FAD397;
+  height: 100vh;
 }
 </style>

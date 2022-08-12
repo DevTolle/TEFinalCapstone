@@ -31,7 +31,7 @@ export default {
 
 #app {
   height: 100vh;
-  // height: 100%;
+  width: 100vw;
   overflow: hidden;
   max-width: max-content;
   

@@ -64,10 +64,9 @@ export default {
 .card {
   background: black;
   display:inline-flex;
-  /* justify-content: space-between;
-  align-content: space-around; */
+  justify-content: space-between;
+  align-content: space-around; 
   margin: 20px 20px 20px 0px;
-
   border-radius: 10px;
   border-color: black;
   border: 20px 20px 20px 20px;

@@ -30,7 +30,9 @@
             autofocus
           />
         </div>
-        <input type="submit" value="Submit" />
+        <div class="submit">
+          <input type="submit" value="Submit" />
+        </div>
         
       </div>
       
@@ -91,5 +93,21 @@ export default {
   background-color: #fad397;
   height: 100%;
   overflow: hidden;
+}
+
+.form-container > h1 {
+  text-align: center;
+}
+
+.form-control{
+  margin-top: 0px;
+}
+
+label{
+  margin-bottom: 0px;
+}
+
+.submit  {
+  text-align: center;
 }
 </style>

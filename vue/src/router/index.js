@@ -11,6 +11,7 @@ import QuestionList from "../components/QuestionList.vue"
 import CreateDeck from "../components/CreateDeck.vue"
 import CreateCard from "../components/CreateCard.vue"
 import ModifyCard from "../components/ModifyCard.vue"
+import ModifyDeck from "../components/ModifyDeck.vue"
 
 Vue.use(Router);
 
@@ -92,6 +93,11 @@ const router = new Router({
       path: "/card/modify/:id",
       name: "modifyCard",
       component: ModifyCard
+    },
+    {
+      path: "/deck/modify/:id",
+      name: "modifyDeck",
+      component: ModifyDeck
     }
   ],
 });

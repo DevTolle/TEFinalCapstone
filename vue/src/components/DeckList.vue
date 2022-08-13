@@ -17,10 +17,16 @@
         <h4 class="card-title">{{ deck.deckName }}</h4>
         <button
           type="button"
-          class="btn"
+          class="btn btn-view"
           v-on:click="goToStudySession(deck.deckID)"
         >
           View Deck
+        </button>
+        <button
+        type="button"
+        class="btn btn-edit"
+        @click="goToEditDeck(deck.deckID)">
+        Edit Deck
         </button>
       </div>
     </div>
@@ -39,11 +45,7 @@ export default {
   },
 
   created() {
-    DeckService.getAllDecksByUserId().then((response) => {
-      if (response.status == 200) {
-        this.listOfDecks = response.data;
-      }
-    });
+    this.pullCurrentDecks();
   },
 
   methods: {
@@ -54,6 +56,16 @@ export default {
     goToAddDeck() {
       this.$router.push({ name: "addDeck" });
     },
+    goToEditDeck(deckId) {
+      this.$router.push({name: "modifyDeck", params: {id: deckId}})
+    },
+    pullCurrentDecks() {
+    DeckService.getAllDecksByUserId().then((response) => {
+      if (response.status == 200) {
+        this.listOfDecks = response.data;
+      }
+    });
+  }, 
   },
 };
 </script>
@@ -78,19 +90,26 @@ export default {
   flex-grow: 1;
 }
 .card {
+  box-shadow: 5px 5px 10px 2px rgba(0,0,0,.8);
   background: black;
-  display: inline-flex;
+  display: flex;
   justify-content: space-between;
   margin: 20px 20px 20px 0px;
   border-radius: 10px;
   border-color: black;
-  border: 20px 20px 20px 20px;
+  border: 40px 40px 40px 40px;
+  border-width: 10px;
   height: 300px;
   max-width: max-content;
   background-color: white;
   text-align: center;
   flex-grow: 1;
   min-width: 200px;
+  display: grid;
+  grid-template-areas: 
+  "name name"
+  "middle middle"
+  "view edit";
 }
 .btn {
   color: white;
@@ -102,6 +121,7 @@ export default {
 .card-title {
   text-align: center;
   margin: 20px 20px 20px 20px;
+  grid-area: name;
 }
 
 .btn-description {
@@ -112,6 +132,11 @@ export default {
   vertical-align: middle;
   justify-content: center;
   align-items: center;
- 
+}
+.btn-edit {
+  grid-area: edit;
+}
+.btn-view {
+  grid-area: view;
 }
 </style>

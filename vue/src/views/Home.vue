@@ -1,6 +1,6 @@
 <template>
   <div class="home">
-    <h1>Welcome to QuizProduct!</h1>
+    <h1>Welcome to QuizIt!</h1>
     <!-- <p>Welcome to QuizProduct!</p> -->
     <deck-list v-if="$store.state.token" />
 

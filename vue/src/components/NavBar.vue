@@ -1,24 +1,24 @@
 <template>
   <div id="nav">
+    <h2 id="header">QuizIt!</h2>
     <router-link class="nav-item" v-bind:to="{ name: 'home' }">
       <i class="fa-solid fa-house"></i>
-      <!-- This is a font awesome icon -->
       Home
     </router-link>
     <router-link
       class="nav-item"
       v-bind:to="{ name: 'register' }"
       v-if="!$store.state.token"
-      >
+    >
       <i class="fa-solid fa-cash-register"></i>
       Register
-      </router-link>
+    </router-link>
     <router-link
       class="nav-item"
       v-bind:to="{ name: 'login' }"
       v-if="!$store.state.token"
     >
-    <i class="fa-solid fa-right-from-bracket"></i>
+      <i class="fa-solid fa-right-from-bracket"></i>
       Login
     </router-link>
     <router-link
@@ -26,33 +26,36 @@
       v-bind:to="{ name: 'logout' }"
       v-if="$store.state.token"
     >
-    <i class="fa-solid fa-right-from-bracket"></i>
+      <i class="fa-solid fa-right-from-bracket"></i>
       Logout
     </router-link>
   </div>
 </template>
-
-<script>
-export default {};
-</script>
-
 <style>
-
-
-#nav{
-  background: #48483A;
+#nav {
+  background: white;
   padding: 2rem;
   padding-left: 4rem;
-
+  text-align: center;
+  border: black;
+  border-style: solid;
+  display: inline-flex;
+  width: 100vw;
+  justify-content: space-around;
+  
 
 }
-
+#header {
+  font-weight: bold;
+  font-family: DynaPuff, sans-serif;
+  text-align: left;
+}
 .nav-item {
-  background: white;
   color: black;
   text-decoration: none;
   text-transform: none;
-  padding: 10px;
+  margin-left: 20px;
+  margin-right: 20px;
   font-weight: bold;
   font-size: 20px;
 }

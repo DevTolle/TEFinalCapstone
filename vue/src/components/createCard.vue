@@ -3,7 +3,7 @@
     <div class="form-container">
       <h1 id="title">Add Card</h1>
       <div class="form">
-      <input
+      <textarea
         type="text"
         placeholder="Question"
         id="question"
@@ -11,7 +11,7 @@
         v-model="card.Question"
       />
       <br />
-      <input
+      <textarea
         type="text"
         placeholder="Answer"
         id="answer"
@@ -56,25 +56,43 @@ export default {
 <style>
 #title {
   text-align: center;
+  margin-top: 50px;
 }
 .form {
   text-align: center;
 }
 .form-container {
+  background-color: skyblue;
   vertical-align: middle;
   height: fit-content;
 }
 
 #question {
   margin-bottom: 20px;
-  text-align: left;
+  text-align: center;
+  padding-left: 20px;
+  padding-right:20px;
+  vertical-align: middle;
+  border-radius: 10px;
+  border-width: 5px;
+  border-style: solid;
+  border-color: slategray;
 }
 #answer {
   margin-bottom: 20px;
-  text-align: left;
+  text-align: center;
+  padding-left: 20px;
+  padding-right:20px;
+  vertical-align: middle;
+  border-radius: 10px;
+  border-width: 5px;
+  border-style: solid;
+  border-color: slategray;
 }
 #submitbutton {
   margin-bottom: 10px;
   text-align: center;
+  border-color: slategray;
+  border-radius: 10px;
 }
 </style>

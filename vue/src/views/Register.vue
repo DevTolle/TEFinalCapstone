@@ -96,7 +96,6 @@ export default {
 <style scoped>
 
 #register {
-  background: #FAD397;
   width: 100vw;
   height: 100vh;
 }

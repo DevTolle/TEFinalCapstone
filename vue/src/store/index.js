@@ -1,6 +1,7 @@
 import Vue from 'vue'
 import Vuex from 'vuex'
 import axios from 'axios'
+import CardService from '../services/CardService.js'
 
 Vue.use(Vuex)
 
@@ -23,7 +24,8 @@ if(currentToken && currentToken != 'undefined') {
 export default new Vuex.Store({
   state: {
     token: currentToken || '',
-    user: currentUser || {} // If a user is an admin, their user.role will be 'admin'
+    user: currentUser || {}, // If a user is an admin, their user.role will be 'admin'
+    DeckOfCards: [],
   },
   mutations: {
     SET_AUTH_TOKEN(state, token) {
@@ -41,6 +43,14 @@ export default new Vuex.Store({
       state.token = '';
       state.user = {};
       axios.defaults.headers.common = {};
+    },
+    SET_CARDS(state, id) {
+      CardService.getCardsByDeck(id)
+      .then(r => {
+        if (r.status == 200) {
+          state.DeckOfCards = r.data;
+        }
+      })
     }
   }
 })

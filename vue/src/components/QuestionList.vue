@@ -6,8 +6,6 @@
         Add a Card
       </button>
     </div>
-
-
     <div class="card-holder">
       <div
         v-for="card of cardsByDeck"
@@ -17,6 +15,8 @@
       >
         <h2 class="card-title" v-show="!card.isFlipped">{{ card.question }}</h2>
         <h4 class="card-text" v-show="card.isFlipped">{{ card.answer }}</h4>
+        <div class="buttons">
+
           <button
             type="button"
             class="btn"
@@ -28,11 +28,9 @@
           <button v-on:click="goToModifyCard(card.cardId)" class="btn" id="edit">
             Edit Card
           </button>
+        </div>
       </div>
     </div>
-
-
-
   </div>
 </template>
 
@@ -69,8 +67,36 @@ export default {
 
 
 <style scoped>
-
-.card-holder{
+.card-title {
+  text-align: center;
+  max-width: max-content;
+}
+.card {
+  text-align: center;
+  display: grid;
+  grid-template-areas: 
+  "question question"
+  "middle middle"
+  "bottom bottom";
+}
+.buttons {
+  grid-area: bottom;
+  display: flex;
+  justify-content: space-around;
+}
+#flip {
+  justify-self: left;
+  padding-left: 30px;
+  padding-right: 30px;
+  text-align: center;
+}
+#edit {
+  justify-self: right;
+  padding-left: 30px;
+  padding-right: 30px;
+  text-align: center;
+}
+.card-holder {
   display: flex;
   justify-content: space-evenly;
   min-width: fit-content;

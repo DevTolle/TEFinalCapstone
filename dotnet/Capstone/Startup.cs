@@ -97,8 +97,8 @@ namespace Capstone
                 s.SwaggerDoc("v1", new Microsoft.OpenApi.Models.OpenApiInfo()
                 {
                     Version = "v1",
-                    Title = "Customize me in Startup.cs",
-                    Description = "Or just leave it and hope no hiring manager notices..."
+                    Title = "QuizIt Flashcard Application",
+                    Description = "A fun, intuitive flashcard app for everyone!"
                 });
 
                 var xmlFile = $"{Assembly.GetExecutingAssembly().GetName().Name}.xml";

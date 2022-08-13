@@ -32,7 +32,7 @@ export default {
 }
 
 #app {
-  background-color:#FAD397;
+  background-color:#87CEEB;
   height: 100vh;
   width: 100vw;
   overflow: auto;

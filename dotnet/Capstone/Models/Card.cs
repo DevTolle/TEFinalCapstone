@@ -13,5 +13,6 @@ namespace Capstone.Models
         public int UserID { get; set; }
         public bool isFlipped { get; set; } 
         public int CardId { get; set; }
+        public string Keywords { get; set; }
     }
 }

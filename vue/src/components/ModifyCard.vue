@@ -29,6 +29,19 @@
           required
           autofocus
         />
+        <label for="keywords">Keywords</label>
+        <textarea
+          type="text"
+          class="form-control"
+          name="keywords"
+          id="keywords"
+          rows="3"
+          maxlength="150"
+          placeholder="keywords"
+          v-model="card.keywords"
+          required
+          autofocus
+        />
       </div>
       <div class="submit">
         <input type="submit" value="Submit" />
@@ -47,30 +60,25 @@ export default {
         question: "",
         cardId: 0,
         deckID: 0,
+        keywords: "",
       },
     };
   },
   methods: {
     submitChanges() {
       CardService.modifyCard(this.card);
-      CardService.getCard(this.$route.params.id)
-      .then((response) => 
-      {
-      if (response.status == 200) 
-      {
-        this.card = response.data;
-        this.card.cardId = parseInt(this.$route.params.id);
-      }
-      })
-      this.$router.push({ name: "home"})
-      },
+      CardService.getCard(this.$route.params.id).then((response) => {
+        if (response.status == 200) {
+          this.card = response.data;
+          this.card.cardId = parseInt(this.$route.params.id);
+        }
+      });
+      this.$router.push({ name: "home" });
+    },
   },
   created() {
-    CardService.getCard(this.$route.params.id)
-    .then((response) => 
-    {
-      if (response.status == 200) 
-      {
+    CardService.getCard(this.$route.params.id).then((response) => {
+      if (response.status == 200) {
         this.card = response.data;
         this.card.cardId = parseInt(this.$route.params.id);
       }

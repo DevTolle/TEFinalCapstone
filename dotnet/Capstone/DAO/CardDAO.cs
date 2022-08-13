@@ -14,7 +14,7 @@ namespace Capstone.DAO
         private string getAllCardsForUser = "SELECT d.deck_id, c.question, c.answer FROM card c INNER JOIN deck d ON d.deck_id = c.deck_id WHERE d.user_id = @id";
         private string getCardsByDeck = "SELECT c.question, c.answer, c.card_id FROM card c WHERE c.deck_id = @id";
         private string createCardCmd = "INSERT INTO card (question, answer, deck_id) VALUES (@question, @answer, @id)";
-        private string updateCardCmd = "UPDATE card SET question = @question, answer = @answer WHERE card_id = @id";
+        private string updateCardCmd = "UPDATE card SET question = @question, answer = @answer, keywords = @keywords WHERE card_id = @id";
         public List<Card> GetCardsByDeck(int deckId)
         {
             using (SqlConnection conn = new SqlConnection(connStr))
@@ -109,6 +109,7 @@ namespace Capstone.DAO
                 cmd.Parameters.AddWithValue("@question", data.Question);
                 cmd.Parameters.AddWithValue("@answer", data.Answer);
                 cmd.Parameters.AddWithValue("@id", id);
+                cmd.Parameters.AddWithValue("@keywords", data.Keywords);
                 int changed = cmd.ExecuteNonQuery();
                 if (changed > 0)
                 {

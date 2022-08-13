@@ -35,6 +35,7 @@ export default {
         DeckID: this.$route.params.id,
         Question: "",
         Answer: "",
+        Keywords: "",
       },
     };
   },

@@ -100,6 +100,7 @@ namespace Capstone
                     Title = "QuizIt Flashcard Application",
                     Description = "A fun, intuitive flashcard app for everyone!"
                 });
+                // Random comment that will make no sense to anyone, but may prove a point somehow
 
                 var xmlFile = $"{Assembly.GetExecutingAssembly().GetName().Name}.xml";
                 var xmlPath = Path.Combine(AppContext.BaseDirectory, xmlFile);

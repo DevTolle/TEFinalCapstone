@@ -21,6 +21,7 @@
           type="text"
           id="username"
           class="form-control"
+          size="50"
           placeholder="Username"
           v-model="user.username"
           required
@@ -31,6 +32,7 @@
           type="password"
           id="password"
           class="form-control"
+          size="20"
           placeholder="Password"
           v-model="user.password"
           required />
@@ -93,7 +95,6 @@ export default {
   width: 100vw;
   height: 100vh;
 }
-
 .form-signin{
   
    padding: 5rem 40rem;

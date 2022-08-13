@@ -49,6 +49,13 @@ export default {
     goToModifyCard(id) {
       this.$router.push({ name: "modifyCard", params: { id: id } });
     },
+    pullCurrentDecks() {
+      CardService.getCardsByDeck(this.$route.params.id).then((response) => {
+      if (response.status == 200) {
+        this.cardsByDeck = response.data;
+      }
+    });
+    }
   },
   computed: {
     currentDeck() {
@@ -61,6 +68,9 @@ export default {
         this.cardsByDeck = response.data;
       }
     });
+  },
+  DOMContentLoaded() {
+    this.pullCurrentDecks()
   },
 };
 </script>

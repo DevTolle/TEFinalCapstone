@@ -1,9 +1,7 @@
 <template>
   <div id="nav">
-    <h2 id="header">QuizIt!</h2>
     <router-link class="nav-item" v-bind:to="{ name: 'home' }">
-      <i class="fa-solid fa-house"></i>
-      Home
+      <h2 id="header">QuizIt!</h2>
     </router-link>
     <router-link
       class="nav-item"
@@ -58,5 +56,9 @@
   margin-right: 20px;
   font-weight: bold;
   font-size: 20px;
+}
+.nav-item:hover {
+  text-decoration: none;
+  text-transform: none;
 }
 </style>

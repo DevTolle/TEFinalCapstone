@@ -1,43 +1,40 @@
 <template>
-    <form v-on:submit="submitChanges()">
-      <div class="form-container">
-        <h1>Edit Card</h1>
-        <div>
-          <label for="question-area">Question</label>
-          <textarea
-            rows="3"
-            maxlength="100"
-            v-model="card.question"
-            id="question-area"
-            type="text-field"
-            class="form-control"
-            placeholder="Question"
-            required
-            autofocus
-          />
-        </div>
-        <div class="entry-area">
-          <label for="answer-area">Answer</label>
-          <textarea
-            rows="3"
-            maxlength="150"
-            v-model="card.answer"
-            id="question-area"
-            type="text"
-            class="form-control"
-            placeholder="Answer"
-            required
-            autofocus
-          />
-        </div>
-        <div class="submit">
-          <input type="submit" value="Submit" />
-        </div>
-        
+  <form v-on:submit="submitChanges()">
+    <div class="form-container">
+      <h1>Edit Card</h1>
+      <div>
+        <label for="question-area">Question</label>
+        <textarea
+          rows="3"
+          maxlength="100"
+          v-model="card.question"
+          id="question-area"
+          type="text-field"
+          class="form-control"
+          placeholder="Question"
+          required
+          autofocus
+        />
       </div>
-      
-    </form>
-
+      <div class="entry-area">
+        <label for="answer-area">Answer</label>
+        <textarea
+          rows="3"
+          maxlength="150"
+          v-model="card.answer"
+          id="question-area"
+          type="text"
+          class="form-control"
+          placeholder="Answer"
+          required
+          autofocus
+        />
+      </div>
+      <div class="submit">
+        <input type="submit" value="Submit" />
+      </div>
+    </div>
+  </form>
 </template>
 
 <script>
@@ -56,15 +53,24 @@ export default {
   methods: {
     submitChanges() {
       CardService.modifyCard(this.card);
-      this.$router.push({
-        name: "getCardsByDeck",
-        params: { id: this.card.deckID },
-      });
-    },
+      CardService.getCard(this.$route.params.id)
+      .then((response) => 
+      {
+      if (response.status == 200) 
+      {
+        this.card = response.data;
+        this.card.cardId = parseInt(this.$route.params.id);
+      }
+      })
+      this.$router.push({ name: "home"})
+      },
   },
   created() {
-    CardService.getCard(this.$route.params.id).then((response) => {
-      if (response.status == 200) {
+    CardService.getCard(this.$route.params.id)
+    .then((response) => 
+    {
+      if (response.status == 200) 
+      {
         this.card = response.data;
         this.card.cardId = parseInt(this.$route.params.id);
       }
@@ -99,15 +105,15 @@ export default {
   text-align: center;
 }
 
-.form-control{
+.form-control {
   margin-top: 0px;
 }
 
-label{
+label {
   margin-bottom: 0px;
 }
 
-.submit  {
+.submit {
   text-align: center;
 }
 </style>

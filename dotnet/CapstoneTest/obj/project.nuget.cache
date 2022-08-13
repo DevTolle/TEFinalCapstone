@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "mwFoY7AOdNPN6rOqk4vaYVLQYtSJKdwLStzRndlz6m/IcP1zoyaFagsZgowPyuZzuYyZPfFh3PVxSar3gf+19Q==",
+  "dgSpecHash": "ehuIpXXMbqxRWERljbZ7Zzh3QRjCwR1DBDjguPRqggDifHvXqySlxx65bFf2wAHBl7amMdKVgkOGG1wm0wED1w==",
   "success": true,
-  "projectFilePath": "C:\\Users\\Student\\source\\repos\\Capstones\\c-sharp-finalcapstone-team4\\dotnet\\CapstoneTest\\CapstoneTest.csproj",
+  "projectFilePath": "C:\\Users\\Student\\source\\repos\\Pairs\\c-sharp-finalcapstone-team4\\dotnet\\CapstoneTest\\CapstoneTest.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\Student\\.nuget\\packages\\microsoft.aspnetcore.authentication.jwtbearer\\3.1.17\\microsoft.aspnetcore.authentication.jwtbearer.3.1.17.nupkg.sha512",
     "C:\\Users\\Student\\.nuget\\packages\\microsoft.codecoverage\\16.0.1\\microsoft.codecoverage.16.0.1.nupkg.sha512",

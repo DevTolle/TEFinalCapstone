@@ -79,7 +79,7 @@ export default {
 
 .deck > h3 {
   color: #48483a;
-  width: fit-content;
+  /*width: fit-content;*/
   margin-bottom: 20px;
   /* flex-grow: 1; */
 }
@@ -111,6 +111,11 @@ export default {
   "middle middle"
   "view edit";
 }
+
+.card > h4 {
+  word-break: break-all;
+}
+
 .btn {
   color: white;
   background-color: black;

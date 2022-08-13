@@ -13,8 +13,8 @@
         class="card card-detail"
         style="width: 18rem"
       >
-        <h2 class="card-title" v-show="!card.isFlipped">{{ card.question }}</h2>
-        <h4 class="card-text" v-show="card.isFlipped">{{ card.answer }}</h4>
+        <h4 class="card-title" v-show="!card.isFlipped">{{ card.question }}</h4>
+        <h4 class="card-title" v-show="card.isFlipped">{{ card.answer }}</h4>
         <div class="buttons">
 
           <button

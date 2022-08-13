@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "IjZ+XaGZJ+JSDl/IBmlQXP16hh4zegk4w4UUY8JE6G/IIIj9ayEu/DqLNduNXHqs6Zv98h5CAr2qGJqLIb9sKQ==",
+  "dgSpecHash": "qzQuL920KrGIaF789d9rP2jxG4edO3XCBu2Ja3YsPxy/OqedcucKvoUbazjdc9oI1ds0yKtZDufBm6pC9UgPkw==",
   "success": true,
-  "projectFilePath": "C:\\Users\\Student\\source\\repos\\Capstones\\c-sharp-finalcapstone-team4\\dotnet\\Capstone\\Capstone.csproj",
+  "projectFilePath": "C:\\Users\\Student\\source\\repos\\Pairs\\c-sharp-finalcapstone-team4\\dotnet\\Capstone\\Capstone.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\Student\\.nuget\\packages\\microsoft.aspnetcore.authentication.jwtbearer\\3.1.17\\microsoft.aspnetcore.authentication.jwtbearer.3.1.17.nupkg.sha512",
     "C:\\Users\\Student\\.nuget\\packages\\microsoft.csharp\\4.3.0\\microsoft.csharp.4.3.0.nupkg.sha512",

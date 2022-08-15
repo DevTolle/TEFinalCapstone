@@ -18,7 +18,7 @@
         <button
           type="button"
           class="btn btn-view"
-          v-on:click="goToStudySession(deck.deckID)"
+          v-on:click="goToQuestionList(deck.deckID)"
         >
           View Deck
         </button>
@@ -49,7 +49,7 @@ export default {
   },
 
   methods: {
-    goToStudySession(deckId) {
+    goToQuestionList(deckId) {
       this.$router.push({ name: "getCardsByDeck", params: { id: deckId } });
     },
 

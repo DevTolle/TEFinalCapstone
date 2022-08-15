@@ -31,6 +31,7 @@ export default {
         this.$router.push({ name: "result" });
       }
     },
+
     previousCard() {
       if (this.currentCard > 0) {
         this.currentCard--;

@@ -82,9 +82,14 @@ export default {
       });
     },
     startStudySession() {
+<<<<<<< HEAD
       console.log(":P");
       this.$router.push({ name: "studySession" });
     },
+=======
+      this.$router.push({ name: "studySession"});
+    }
+>>>>>>> aef198fd7837fe9558525b8e31099e216606a229
   },
   computed: {
     currentDeck() {

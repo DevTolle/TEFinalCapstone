@@ -66,14 +66,18 @@ export default {
   },
   methods: {
     submitChanges() {
-      CardService.modifyCard(this.card);
-      CardService.getCard(this.$route.params.id).then((response) => {
+      CardService.modifyCard(this.card)
+      .then(r => {
+        if(r.status == 200) {
+          CardService.getCard(this.$route.params.id).then((response) => {
         if (response.status == 200) {
           this.card = response.data;
           this.card.cardId = parseInt(this.$route.params.id);
         }
-      });
-      this.$router.push({ name: "home" });
+      })
+        }
+      })
+      this.$router.push({ name: "home"});
     },
   },
   created() {

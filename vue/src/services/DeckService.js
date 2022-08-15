@@ -8,5 +8,8 @@ export default {
 
     createDeck(deck) {
         return axios.post('deck', deck)
+    },
+    modifyDeck(deck) {
+        return axios.put(``, deck)
     }
 }

@@ -74,6 +74,7 @@ export default {
       if (response.status == 200) {
         this.cardsByDeck = response.data;
       }
+      this.$store.commit("RESET_RESULTS");
       this.$store.commit("SET_CARDS", this.cardsByDeck);
     });
   },

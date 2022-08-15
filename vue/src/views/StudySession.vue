@@ -25,6 +25,9 @@ export default {
             if(this.currentCard < this.$store.state.DeckOfCards.length - 1){
                 this.currentCard++;
             }
+            else {
+                this.$router.push({name: 'result'});
+            }
         },
         previousCard() {
             if(this.currentCard > 0){
@@ -35,21 +38,13 @@ export default {
             this.$router.push({name: 'result'})
         },
         markCorrect(){
-            if(this.currentCard < this.$store.state.DeckOfCards.length - 1){
-                this.currentCard++;
-            }
-            else {
-                this.$router.push({name: 'result'});
-            }
+            this.$store.commit("QUESTION_ANSWERED", true);
+            this.nextCard();
         },
         markIncorrect(){
-            if(this.currentCard < this.$store.state.DeckOfCards.length - 1){
-                this.currentCard++;
-            }
-            else {
-                this.$router.push({name: 'result'});
-            }
-        }
+            this.$store.commit("QUESTION_ANSWERED", false);
+            this.nextCard();
+        },
     }
 }
 </script>

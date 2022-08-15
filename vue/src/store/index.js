@@ -30,8 +30,8 @@ export default new Vuex.Store({
     amountAnswered: 0,
 
     result: {
-      //isCorrect: false; 
-
+      amountCorrect: 0,
+      amountAnswered: 0,
     }
   },
   mutations: {
@@ -67,6 +67,17 @@ export default new Vuex.Store({
           state.DeckOfCards = r.data;
         }
       })
+    },
+    RESET_RESULTS(state){
+      state.DeckOfCards = [];
+      state.amountCorrect = 0;
+      state.amountAnswered = 0;
+    },
+    QUESTION_ANSWERED(state, isCorrect){
+      if(isCorrect){
+        state.result.amountCorrect++;
+      }
+      state.result.amountAnswered++;
     }
   }
 })

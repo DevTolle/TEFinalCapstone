@@ -1,6 +1,6 @@
 <template>
   <div>
-      <h4>Your Result is: {{calculateResult}}</h4>
+      <h4>Your Result is: {{calculateResult}}%</h4>
       <h6>Amount of correct answers: {{$store.state.result.amountCorrect}}</h6>
       <h6>Amount of Answered questions: {{$store.state.result.amountAnswered}}</h6>
 
@@ -19,8 +19,7 @@ export default {
 
             let average = correct/total;
 
-
-            return average.toFixed(2);
+            return (average.toFixed(2) * 100);
         }
     }
 

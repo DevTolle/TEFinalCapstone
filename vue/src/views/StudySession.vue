@@ -52,13 +52,16 @@ export default {
         this.currentCard--;
       }
     },
+
     completeSession() {
       this.$router.push({ name: "result" });
     },
+
     markCorrect() {
       this.$store.commit("QUESTION_ANSWERED", true);
       this.nextCard();
     },
+    
     markIncorrect() {
       this.$store.commit("QUESTION_ANSWERED", false);
       this.nextCard();

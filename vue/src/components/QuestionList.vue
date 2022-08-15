@@ -1,13 +1,10 @@
 <template>
   <div class="add-card-body">
-
     <div class="add-card-btn">
-      <button v-on:click="goToCreateCard()" type="button" class="btn ">
+      <button v-on:click="goToCreateCard()" type="button" class="btn">
         Add a Card
       </button>
-      <button type="button" class="btn">
-        Start study session
-        </button>
+      <button v-on:click="startStudySession()" type="button" class="btn">Start study session</button>
     </div>
     <div class="card-holder">
       <div
@@ -19,7 +16,6 @@
         <h4 class="card-title" v-show="!card.isFlipped">{{ card.question }}</h4>
         <h4 class="card-title" v-show="card.isFlipped">{{ card.answer }}</h4>
         <div class="buttons">
-
           <button
             type="button"
             class="btn"
@@ -28,7 +24,11 @@
           >
             Flip
           </button>
-          <button v-on:click="goToModifyCard(card.cardId)" class="btn" id="edit">
+          <button
+            v-on:click="goToModifyCard(card.cardId)"
+            class="btn"
+            id="edit"
+          >
             Edit Card
           </button>
         </div>
@@ -54,10 +54,14 @@ export default {
     },
     pullCurrentDecks() {
       CardService.getCardsByDeck(this.$route.params.id).then((response) => {
-      if (response.status == 200) {
-        this.cardsByDeck = response.data;
-      }
-    });
+        if (response.status == 200) {
+          this.cardsByDeck = response.data;
+        }
+      });
+    },
+    startStudySession() {
+      console.log(":P");
+      this.$router.push({ name: "studySession"});
     }
   },
   computed: {
@@ -70,10 +74,11 @@ export default {
       if (response.status == 200) {
         this.cardsByDeck = response.data;
       }
+      this.$store.commit("SET_CARDS", this.cardsByDeck);
     });
   },
   DOMContentLoaded() {
-    this.pullCurrentDecks()
+    this.pullCurrentDecks();
   },
 };
 </script>
@@ -88,10 +93,10 @@ export default {
 .card {
   text-align: center;
   display: grid;
-  grid-template-areas: 
-  "question question"
-  "middle middle"
-  "bottom bottom";
+  grid-template-areas:
+    "question question"
+    "middle middle"
+    "bottom bottom";
 }
 .buttons {
   grid-area: bottom;
@@ -116,7 +121,7 @@ export default {
   min-width: fit-content;
 }
 
-.add-card-btn{
+.add-card-btn {
   display: flex;
   justify-content: center;
 }

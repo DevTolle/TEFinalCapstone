@@ -44,13 +44,14 @@ export default new Vuex.Store({
       state.user = {};
       axios.defaults.headers.common = {};
     },
-    SET_CARDS(state, id) {
-      CardService.getCardsByDeck(id)
+    SET_CARDS(state, arrayOfCards) {
+      /*CardService.getCardsByDeck(id)
       .then(r => {
         if (r.status == 200) {
           state.DeckOfCards = r.data;
         }
-      })
+      })*/
+      state.DeckOfCards = arrayOfCards;
     },
     REFRESH_CARDS(state, id) {
       CardService.getCardsByDeck(id)

@@ -21,6 +21,7 @@ export default {
         console.log(card.id);
         return axios.put(`card/${card.cardId}`, card);
     },
+    
     deleteCard(id) {
        return axios.delete(`card/${id}`)
     }

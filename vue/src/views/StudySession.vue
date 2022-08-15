@@ -2,12 +2,25 @@
   <div class="main">
     <div class="card-primary">
       <div class="header">
-        <p>Question: {{ currentCard + 1 }}</p>
-        <p>{{ $store.state.DeckOfCards[currentCard].question }}</p>
-      </div>
-      <div class="buttons">
-        <button id="correct" v-on:click="markCorrect()">Correct</button>
-        <button id="wrong" v-on:click="markIncorrect()">Incorrect</button>
+        <p>{{ currentCard + 1 }}</p>
+        <div class="question" v-show="!isFlipped">
+          <p>{{ $store.state.DeckOfCards[currentCard].question }}</p>
+          <button
+            type="button"
+            class="btn"
+            id="flip"
+            v-on:click="isFlipped = !isFlipped"
+          >
+            Flip
+          </button>
+        </div>
+        <div class="answer" v-show="isFlipped">
+          <p>{{ $store.state.DeckOfCards[currentCard].answer }}</p>
+          <div class="buttons">
+            <button id="correct" v-on:click="markCorrect()">Correct</button>
+            <button id="wrong" v-on:click="markIncorrect()">Incorrect</button>
+          </div>
+        </div>
       </div>
     </div>
     <div>
@@ -21,12 +34,14 @@ export default {
   data() {
     return {
       currentCard: 0,
+      isFlipped: false,
     };
   },
   methods: {
     nextCard() {
       if (this.currentCard < this.$store.state.DeckOfCards.length - 1) {
         this.currentCard++;
+        this.isFlipped = false;
       } else {
         this.$router.push({ name: "result" });
       }
@@ -54,11 +69,11 @@ export default {
 
 <style scoped>
 .card {
-    display: grid;
-    grid-template-areas: 
+  display: grid;
+  grid-template-areas:
     "top top top"
     "question question question"
-    "correct middle wrong"
+    "correct middle wrong";
 }
 .header {
   display: grid;
@@ -67,11 +82,11 @@ export default {
   text-align: center;
 }
 #correct {
-    background-color: green;
-    grid-area: correct;
+  background-color: green;
+  grid-area: correct;
 }
 #wrong {
-    grid-area: wrong;
-    background-color: red;
+  grid-area: wrong;
+  background-color: red;
 }
 </style>

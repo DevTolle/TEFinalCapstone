@@ -51,6 +51,14 @@ export default new Vuex.Store({
           state.DeckOfCards = r.data;
         }
       })
+    },
+    REFRESH_CARDS(state, id) {
+      CardService.getCardsByDeck(id)
+      .then(r => {
+        if (r.status == 200) {
+          state.DeckOfCards = r.data;
+        }
+      })
     }
   }
 })

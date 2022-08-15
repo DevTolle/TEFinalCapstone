@@ -1,15 +1,43 @@
 <template>
-  <div>
-      
+  <div class="main">
+    <h2 class="header">Modify Deck</h2>
+    <div class="form-container">
+      <form>
+        <textarea
+          v-model="deck.deckName"
+          placeholder="Deck Name"
+          name="DeckName"
+          id="deckname"
+          rows="3"
+          required
+          autofocus
+        ></textarea>
+        <button id="submitbutton" type="submit" @click="modifyDeck">Submit</button>
+      </form>
+    </div>
   </div>
 </template>
 
 <script>
+import DeckService from "../services/DeckService.js";
 export default {
-
-}
+  data() {
+    return {
+      deck: {
+        deckName: "",
+        deckId: this.$route.params.id,
+      },
+    };
+  },
+  methods: {
+    modifyDeck() {
+      DeckService.modifyDeck();
+    },
+  },
+};
 </script>
 
-<style>
-
+<style scoped>
+  .main {
+  }
 </style>

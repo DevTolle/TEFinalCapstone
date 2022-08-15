@@ -5,6 +5,9 @@
       <button v-on:click="goToCreateCard()" type="button" class="btn ">
         Add a Card
       </button>
+      <button type="button" class="btn">
+        Start study session
+        </button>
     </div>
     <div class="card-holder">
       <div

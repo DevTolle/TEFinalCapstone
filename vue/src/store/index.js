@@ -70,8 +70,8 @@ export default new Vuex.Store({
     },
     RESET_RESULTS(state){
       state.DeckOfCards = [];
-      state.amountCorrect = 0;
-      state.amountAnswered = 0;
+      state.result.amountCorrect = 0;
+      state.result.amountAnswered = 0;
     },
     QUESTION_ANSWERED(state, isCorrect){
       if(isCorrect){

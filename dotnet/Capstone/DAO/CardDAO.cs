@@ -15,6 +15,7 @@ namespace Capstone.DAO
         private string getCardsByDeck = "SELECT c.question, c.answer, c.card_id FROM card c WHERE c.deck_id = @id";
         private string createCardCmd = "INSERT INTO card (question, answer, deck_id, keywords) VALUES (@question, @answer, @id, @keywords)";
         private string updateCardCmd = "UPDATE card SET question = @question, answer = @answer, keywords = @keywords WHERE card_id = @id";
+        private string deleteCardCmd = "DELETE FROM card WHERE card_id = @id";
         public List<Card> GetCardsByDeck(int deckId)
         {
             using (SqlConnection conn = new SqlConnection(connStr))
@@ -116,10 +117,28 @@ namespace Capstone.DAO
                 if (changed > 0)
                 {
                     return data;
-                } else
+                }
+                else
                 {
                     return new Card();
                 }
+            }
+        }
+        public bool DeleteCard(int cardId)
+        {
+            using (SqlConnection conn = new SqlConnection(connStr))
+            {
+                conn.Open();
+                SqlCommand cmd = new SqlCommand(deleteCardCmd, conn);
+                cmd.Parameters.AddWithValue("@id", cardId);
+                int result = cmd.ExecuteNonQuery();
+                if (result > 0)
+                {
+                    return true;
+
+
+                }
+                return false;
             }
         }
     }

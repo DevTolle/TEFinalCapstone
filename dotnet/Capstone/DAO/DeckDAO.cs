@@ -12,7 +12,6 @@ namespace Capstone.DAO
         private readonly string connStr = "Server=.\\SQLEXPRESS;Database=final_capstone;Trusted_Connection=True;";
         private string getDeckCmd = "SELECT d.deck_name, d.deck_id, d.user_id FROM deck d WHERE d.deck_id = @id";
         private readonly string getDecksByUser = "SELECT d.deck_name, d.deck_id, d.user_id FROM deck d WHERE d.user_id = @id;";
-
         private readonly string insertDeckValue = "INSERT INTO deck(deck_name, user_id) VALUES (@deck, @id)";
         public Deck GetDeckById(int id)
         {
@@ -51,14 +50,14 @@ namespace Capstone.DAO
                     result.DeckName = Convert.ToString(reader["deck_name"]);
                     result.UserID = Convert.ToInt32(reader["user_id"]);
                     decks.Add(result);
-                   
+
                 }
                 return decks;
             }
         }
 
-  
-        public bool createDeck(string deckName, int userID )
+
+        public bool createDeck(string deckName, int userID)
         {
             using (SqlConnection conn = new SqlConnection(connStr))
             {

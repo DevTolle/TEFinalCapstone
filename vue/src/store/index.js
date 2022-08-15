@@ -26,6 +26,13 @@ export default new Vuex.Store({
     token: currentToken || '',
     user: currentUser || {}, // If a user is an admin, their user.role will be 'admin'
     DeckOfCards: [],
+    amountCorrect: 0,
+    amountAnswered: 0,
+
+    result: {
+      //isCorrect: false; 
+
+    }
   },
   mutations: {
     SET_AUTH_TOKEN(state, token) {

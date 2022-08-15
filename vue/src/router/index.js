@@ -13,6 +13,7 @@ import CreateCard from "../components/CreateCard.vue"
 import ModifyCard from "../components/ModifyCard.vue"
 import ModifyDeck from "../components/ModifyDeck.vue"
 import StudySession from "../views/StudySession.vue"
+import Result from "../views/Result.vue"
 
 Vue.use(Router);
 
@@ -104,6 +105,11 @@ const router = new Router({
       path: "/study",
       name: "studySession",
       component: StudySession
+    },
+    {
+      path: "/results",
+      name: "result",
+      component: Result
     }
   ],
 });

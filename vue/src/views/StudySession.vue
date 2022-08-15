@@ -1,12 +1,4 @@
 <template>
-<<<<<<< HEAD
-  <div>
-      <p>Question: {{currentCard+1}} of {{$store.state.DeckOfCards.length}}</p>
-      <p>{{$store.state.DeckOfCards[currentCard].question}}</p>
-      <button v-on:click="markCorrect()">Correct</button>
-      <button v-on:click="markIncorrect()">Incorrect</button>
-
-=======
   <div class="main">
     <div class="card-primary">
       <div class="header">
@@ -19,7 +11,6 @@
       </div>
     </div>
     <div>
->>>>>>> 8d5595023b8c468c13ce7670a4f22d69ccdaee2a
       <button v-on:click="completeSession()">Complete Session</button>
     </div>
   </div>
@@ -27,7 +18,6 @@
 
 <script>
 export default {
-<<<<<<< HEAD
   data() {
     return {
       currentCard: 0,
@@ -40,37 +30,8 @@ export default {
       } else {
         this.$router.push({ name: "result" });
       }
-=======
-    data(){
-        return{
-            currentCard: 0,
-        };
->>>>>>> 687c2af93db2a647582d2655199d9eb331537b35
     },
-<<<<<<< HEAD
-    methods: {
-        nextCard() {
-            if(this.currentCard < this.$store.state.DeckOfCards.length - 1){
-                this.currentCard++;
-            }
-            else {
-                this.$router.push({name: 'result'});
-            }
-        },
-        completeSession(){
-            this.$router.push({name: 'result'})
-        },
-        markCorrect(){
-            this.$store.commit("QUESTION_ANSWERED", true);
-            this.nextCard();
-        },
-        markIncorrect(){
-            this.$store.commit("QUESTION_ANSWERED", false);
-            this.nextCard();
-        },
-    }
-}
-=======
+
     previousCard() {
       if (this.currentCard > 0) {
         this.currentCard--;
@@ -89,7 +50,6 @@ export default {
     },
   },
 };
->>>>>>> 8d5595023b8c468c13ce7670a4f22d69ccdaee2a
 </script>
 
 <style scoped>

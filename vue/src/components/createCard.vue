@@ -18,6 +18,15 @@
         name="answer"
         v-model="card.Answer"
       />
+       <br />
+      <textarea 
+        type="text" 
+        placeholder="keywords" 
+        name="keywords" 
+        id="keywords" 
+        v-model="card.keywords"
+      />
+      
       <br />
       <button id="submitbutton" v-on:click="submitCard()">Submit</button>
       </div>
@@ -90,6 +99,19 @@ export default {
   border-style: solid;
   border-color: slategray;
 }
+
+#keywords{
+  margin-bottom: 20px;
+  text-align: center;
+  padding-left: 20px;
+  padding-right:20px;
+  vertical-align: middle;
+  border-radius: 10px;
+  border-width: 5px;
+  border-style: solid;
+  border-color: slategray;
+}
+
 #submitbutton {
   margin-bottom: 10px;
   text-align: center;

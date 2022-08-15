@@ -13,5 +13,6 @@ namespace Capstone.DAO
         public List<Card> GetAllCardsForUser(int userID);
         public bool CreateCard(Card data);
         public Card UpdateCard(Card data, int id);
+        public bool DeleteCard(int cardId);
     }
 }

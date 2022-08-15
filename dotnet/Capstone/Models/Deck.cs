@@ -10,5 +10,6 @@ namespace Capstone.Models
         public int DeckID { get; set; }
         public string DeckName { get; set; }
         public int UserID { get; set; }
+
     }
 }

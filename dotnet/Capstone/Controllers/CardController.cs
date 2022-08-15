@@ -85,5 +85,19 @@ namespace Capstone.Controllers
                 return NotFound();
             }
         }
+        [HttpDelete("card/{id}")]
+        [Authorize]
+        public IActionResult DeleteCard(int id)
+        {
+            bool deleted = CardDAO.DeleteCard(id);
+            if (deleted == true)
+            {
+                return Ok();
+            }
+            else
+            {
+                return BadRequest();
+            }
+        }
     }
 }

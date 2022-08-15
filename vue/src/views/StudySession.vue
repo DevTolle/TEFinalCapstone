@@ -1,10 +1,7 @@
 <template>
   <div>
-      <p>Question: {{currentCard+1}}</p>
+      <p>Question: {{currentCard+1}} of {{$store.state.DeckOfCards.length}}</p>
       <p>{{$store.state.DeckOfCards[currentCard].question}}</p>
-      <!--<button v-on:click="previousCard()">Previous</button>
-      <button v-on:click="nextCard()">Next</button>-->
-
       <button v-on:click="markCorrect()">Correct</button>
       <button v-on:click="markIncorrect()">Incorrect</button>
 
@@ -26,11 +23,6 @@ export default {
             }
             else {
                 this.$router.push({name: 'result'});
-            }
-        },
-        previousCard() {
-            if(this.currentCard > 0){
-                this.currentCard--;
             }
         },
         completeSession(){

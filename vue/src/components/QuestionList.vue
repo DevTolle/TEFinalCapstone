@@ -60,7 +60,6 @@ export default {
       });
     },
     startStudySession() {
-      console.log(":P");
       this.$router.push({ name: "studySession"});
     }
   },

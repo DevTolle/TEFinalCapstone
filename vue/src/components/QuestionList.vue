@@ -4,7 +4,9 @@
       <button v-on:click="goToCreateCard()" type="button" class="btn">
         Add a Card
       </button>
-      <button v-on:click="startStudySession()" type="button" class="btn">Start study session</button>
+      <button v-on:click="startStudySession()" type="button" class="btn">
+        Start study session
+      </button>
     </div>
     <div class="card-holder">
       <div
@@ -24,6 +26,12 @@
           >
             Flip
           </button>
+          <button
+            type="button"
+            class="btn btn-delete"
+            @click="deleteCard(card.cardId)"
+            id="delete"
+          >Delete Card</button>
           <button
             v-on:click="goToModifyCard(card.cardId)"
             class="btn"
@@ -45,7 +53,21 @@ export default {
       cardsByDeck: [],
     };
   },
+  props: {
+    confirmed: Boolean
+  },
   methods: {
+    deleteCard(id) {
+      this.confirmed = confirm("Are you sure you want delete this card?")
+      if (this.confirmed === true) {
+        CardService.deleteCard(id)
+        this.$router.push({name: 'home'})
+      }
+      else {
+        alert("This card will not be deleted!")
+      }
+      
+    },
     goToCreateCard() {
       this.$router.push({ name: "addCard", params: { id: this.currentDeck } });
     },
@@ -61,8 +83,8 @@ export default {
     },
     startStudySession() {
       console.log(":P");
-      this.$router.push({ name: "studySession"});
-    }
+      this.$router.push({ name: "studySession" });
+    },
   },
   computed: {
     currentDeck() {
@@ -125,5 +147,8 @@ export default {
 .add-card-btn {
   display: flex;
   justify-content: center;
+}
+#delete {
+  background-color: red;
 }
 </style>

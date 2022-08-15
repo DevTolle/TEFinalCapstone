@@ -18,7 +18,6 @@
 
 <script>
 export default {
-<<<<<<< HEAD
   data() {
     return {
       currentCard: 0,
@@ -31,12 +30,6 @@ export default {
       } else {
         this.$router.push({ name: "result" });
       }
-=======
-    data(){
-        return{
-            currentCard: 0,
-        };
->>>>>>> 687c2af93db2a647582d2655199d9eb331537b35
     },
     previousCard() {
       if (this.currentCard > 0) {

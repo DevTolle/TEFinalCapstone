@@ -151,4 +151,7 @@ export default {
   color: red;
   margin-top: 100px;
 }
+#back {
+  text-align: center;
+}
 </style>

@@ -49,8 +49,10 @@
         </p>
       </div>
       <div id="back" v-if="isFlipped">
-        <div class="top-of-card"><button id="correct" v-on:click="markCorrect()">Correct</button>
-            <button id="wrong" v-on:click="markIncorrect()">Incorrect</button></div>
+        <div class="top-of-card">
+          <button id="correct" v-on:click="markCorrect()">Correct</button>
+          <button id="wrong" v-on:click="markIncorrect()">Incorrect</button>
+        </div>
         <p id="answer">{{ $store.state.DeckOfCards[currentCard].answer }}</p>
       </div>
     </div>

@@ -130,6 +130,8 @@ export default {
   padding-left: 30px;
   padding-right: 30px;
   text-align: center;
+  height: 20px;
+  width: fit-content;
 }
 #edit {
   justify-self: right;

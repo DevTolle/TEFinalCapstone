@@ -39,7 +39,7 @@
           maxlength="150"
           placeholder="keywords"
           v-model="card.keywords"
-          required
+         
           autofocus
         />
       </div>

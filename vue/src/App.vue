@@ -67,6 +67,8 @@ export default {
   "middle middle"
   "view edit";
 }
+
+
 @import './styles/colors.scss';
 
 // Import the bootstrap styles. If you want to override Bootstrap colors, it needs to happen above this line

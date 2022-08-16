@@ -26,8 +26,7 @@ export default new Vuex.Store({
     token: currentToken || '',
     user: currentUser || {}, // If a user is an admin, their user.role will be 'admin'
     DeckOfCards: [],
-    amountCorrect: 0,
-    amountAnswered: 0,
+    lastSessionStarted: 0,
 
     result: {
       amountCorrect: 0,
@@ -78,6 +77,10 @@ export default new Vuex.Store({
         state.result.amountCorrect++;
       }
       state.result.amountAnswered++;
+    },
+    STORE_LAST_SESSION(state, lastSession){
+      state.lastSessionStarted = lastSession;
+
     }
   }
 })

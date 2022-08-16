@@ -1,17 +1,28 @@
 <template>
-  <div class="main">
-    <h2 class="header">Modify Deck</h2>
+  <div class="main-modify-card">
+    <h1 class="header">Modify Deck</h1>
+
+    <!-- <br /> -->
     <div class="form-container">
       <form @submit.prevent="modifyDeck">
-        <textarea
+        <!-- <textarea
           v-model="deck.deckName"
           placeholder="Deck Name"
           name="DeckName"
-          id="deckname"
+        
           rows="3"
           required
           autofocus
-        ></textarea>
+        ></textarea> -->
+
+        <input  v-model="deck.deckName" 
+                type="text" 
+                placeholder="Deck Name"
+                id="deckname"
+                required
+                autofocus>
+
+        <br>
         <button id="submitbutton" type="submit">Submit</button>
       </form>
     </div>
@@ -41,6 +52,36 @@ export default {
 </script>
 
 <style scoped>
-  .main {
+  .main-modify-card{
+    width: 100%;
+    height:100vw;
+    height: fit-content;
+  }
+
+  .header {
+    text-align: center;
+    padding-top: 1em;
+    font-weight:bold;
+  }
+
+  .form-container{
+    /* width: fit-content; */
+    text-align: center;
+    width: 400px;
+    height: 300px;
+  }
+
+  form{
+    background-color: red;
+    height: 30%;
+
+  }
+
+  #deckname{
+    /* margin: 20px; */
+    width: 100%;
+    height: 100%;
+    text-align: center;
+     margin-bottom: 10px;
   }
 </style>

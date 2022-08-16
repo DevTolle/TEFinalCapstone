@@ -2,9 +2,9 @@
   <div>
     <div class="form-container">
       <h1 id="title">Add Card</h1>
-      <div class="form">
       <textarea
         type="text"
+        class="form-control"
         placeholder="Question"
         id="question"
         name="question"
@@ -13,23 +13,26 @@
       <br />
       <textarea
         type="text"
+        class="form-control"
         placeholder="Answer"
         id="answer"
         name="answer"
         v-model="card.Answer"
       />
-       <br />
-      <textarea 
-        type="text" 
-        placeholder="keywords" 
-        name="keywords" 
-        id="keywords" 
+      <br />
+      <textarea
+        type="text"
+        class="form-control"
+        placeholder="keywords"
+        name="keywords"
+        id="keywords"
         v-model="card.keywords"
       />
-      
+
       <br />
-      <button id="submitbutton" class="btn" v-on:click="submitCard()">Submit</button>
-      </div>
+      <button id="submitbutton" class="btn" v-on:click="submitCard()">
+        Submit
+      </button>
     </div>
   </div>
 </template>
@@ -68,20 +71,20 @@ export default {
   text-align: center;
   margin-top: 50px;
 }
-.form {
+/* .form {
   text-align: center;
 }
 .form-container {
   background-color: skyblue;
   vertical-align: middle;
   height: fit-content;
-}
+} */
 
-#question {
+/* #question {
   margin-bottom: 20px;
   text-align: center;
   padding-left: 20px;
-  padding-right:20px;
+  padding-right: 20px;
   vertical-align: middle;
   border-radius: 10px;
   border-width: 5px;
@@ -92,7 +95,7 @@ export default {
   margin-bottom: 20px;
   text-align: center;
   padding-left: 20px;
-  padding-right:20px;
+  padding-right: 20px;
   vertical-align: middle;
   border-radius: 10px;
   border-width: 5px;
@@ -100,11 +103,11 @@ export default {
   border-color: slategray;
 }
 
-#keywords{
+#keywords {
   margin-bottom: 20px;
   text-align: center;
   padding-left: 20px;
-  padding-right:20px;
+  padding-right: 20px;
   vertical-align: middle;
   border-radius: 10px;
   border-width: 5px;
@@ -117,5 +120,5 @@ export default {
   text-align: center;
   border-color: slategray;
   border-radius: 10px;
-}
+} */
 </style>

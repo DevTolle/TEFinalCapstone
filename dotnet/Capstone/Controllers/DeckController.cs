@@ -66,6 +66,22 @@ namespace Capstone.Controllers
             
 
         }
-        
+
+        [HttpPut("{id}")]
+        [Authorize]
+
+        public IActionResult UpdateDeck(Deck updated)
+        {
+            bool result = DeckDAO.updateDeck(updated);
+            if (result == true)
+            {
+                return Ok(updated);
+            }
+            else
+            {
+                return BadRequest();
+            }
+        }
+
     }
 }

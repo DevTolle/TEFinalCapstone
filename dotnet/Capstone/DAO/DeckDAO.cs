@@ -13,6 +13,7 @@ namespace Capstone.DAO
         private string getDeckCmd = "SELECT d.deck_name, d.deck_id, d.user_id FROM deck d WHERE d.deck_id = @id";
         private readonly string getDecksByUser = "SELECT d.deck_name, d.deck_id, d.user_id FROM deck d WHERE d.user_id = @id;";
         private readonly string insertDeckValue = "INSERT INTO deck(deck_name, user_id) VALUES (@deck, @id)";
+        private readonly string updateDeckCmd = "UPDATE deck SET deck_name = @name WHERE deck_id = @id";
         public Deck GetDeckById(int id)
         {
             using (SqlConnection conn = new SqlConnection(connStr))
@@ -73,8 +74,27 @@ namespace Capstone.DAO
                     return true;
                 }
             }
-
             return false;
+        }
+
+        public bool updateDeck(Deck updated)
+        {
+            using (SqlConnection conn = new SqlConnection(connStr))
+            {
+                conn.Open();
+                SqlCommand cmd = new SqlCommand(updateDeckCmd, conn);
+                cmd.Parameters.AddWithValue("@id", updated.DeckID);
+                cmd.Parameters.AddWithValue("@name", updated.DeckName);
+                int rowsAffected = cmd.ExecuteNonQuery();
+                if(rowsAffected > 0)
+                {
+                    return true;
+                }
+                else
+                {
+                    return false;
+                }
+            }
         }
     }
 }

@@ -15,19 +15,22 @@
     <div class="card-holder">
       <div v-for="deck of listOfDecks" v-bind:key="deck.deckId" class="card">
         <h4 class="card-title">{{ deck.deckName }}</h4>
-        <button
-          type="button"
-          class="btn btn-view"
-          v-on:click="goToQuestionList(deck.deckID)"
-        >
-          View Deck
-        </button>
-        <button
-        type="button"
-        class="btn btn-edit"
-        @click="goToEditDeck(deck.deckID)">
-        Edit Deck
-        </button>
+        <div class="button-control">
+          <button
+            type="button"
+            class="btn btn-view"
+            v-on:click="goToQuestionList(deck.deckID)"
+          >
+            View Deck
+          </button>
+          <button
+            type="button"
+            class="btn btn-edit"
+            @click="goToEditDeck(deck.deckID)"
+          >
+            Edit Deck
+          </button>
+        </div>
       </div>
     </div>
   </div>
@@ -57,15 +60,15 @@ export default {
       this.$router.push({ name: "addDeck" });
     },
     goToEditDeck(deckId) {
-      this.$router.push({name: "modifyDeck", params: {id: deckId}})
+      this.$router.push({ name: "modifyDeck", params: { id: deckId } });
     },
     pullCurrentDecks() {
-    DeckService.getAllDecksByUserId().then((response) => {
-      if (response.status == 200) {
-        this.listOfDecks = response.data;
-      }
-    });
-  }, 
+      DeckService.getAllDecksByUserId().then((response) => {
+        if (response.status == 200) {
+          this.listOfDecks = response.data;
+        }
+      });
+    },
   },
 };
 </script>
@@ -90,7 +93,7 @@ export default {
   flex-grow: 1;
 }
 .card {
-  box-shadow: 5px 5px 10px 2px rgba(0,0,0,.8);
+  box-shadow: 5px 5px 10px 2px rgba(0, 0, 0, 0.8);
   background: black;
   display: flex;
   justify-content: space-between;
@@ -105,11 +108,6 @@ export default {
   text-align: center;
   flex-grow: 1;
   min-width: 200px;
-  display: grid;
-  grid-template-areas: 
-  "name name"
-  "middle middle"
-  "view edit";
 }
 
 .card > h4 {
@@ -140,8 +138,12 @@ export default {
 }
 .btn-edit {
   grid-area: edit;
+  height: fit-content;
+  width: fit-content;
+  vertical-align: middle;
 }
 .btn-view {
+  height: fit-content;
   grid-area: view;
 }
 </style>

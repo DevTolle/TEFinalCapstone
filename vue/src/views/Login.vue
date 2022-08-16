@@ -1,7 +1,7 @@
 <template>
-  <div id="login" class="text-center">
+  <div id="login">
     <form class="form-signin" @submit.prevent="login">
-      <h1 class="h3 mb-3 font-weight-bold">Please Sign In</h1>
+      <h1 class="h3 mb-3 font-weight-bold header">Please Sign In</h1>
       <div class="alert alert-danger" role="alert" v-if="invalidCredentials">
         Invalid username and password!
       </div>
@@ -13,7 +13,8 @@
       <div
         class="alert alert-success"
         role="alert"
-        v-if="this.$route.query.registration">
+        v-if="this.$route.query.registration"
+      >
         Thank you for registering, please sign in.
       </div>
       <div class="form-group">
@@ -24,19 +25,24 @@
           placeholder="Username"
           v-model="user.username"
           required
-          autofocus />
-      </div>
-      <div class="form-group">
+          autofocus
+        />
         <input
           type="password"
           id="password"
           class="form-control"
           placeholder="Password"
           v-model="user.password"
-          required />
+          required
+        />
       </div>
       <div class="form-group">
-        <p><i>Need an account? <router-link :to="{ name: 'register' }">Register</router-link></i></p>
+        <p>
+          <i
+            >Need an account?
+            <router-link :to="{ name: 'register' }">Register</router-link></i
+          >
+        </p>
       </div>
       <button class="btn btn-primary" type="submit">Sign in</button>
     </form>
@@ -75,9 +81,7 @@ export default {
 
           if (response == null || response.status === 500) {
             this.networkError = true;
-          }
-
-          else if (response.status === 401) {
+          } else if (response.status === 401) {
             this.invalidCredentials = true;
           }
         });
@@ -89,11 +93,19 @@ export default {
 
 <style scoped>
 #login {
-
-  width: 100vw;
-  height: 100vh;
+  display: flex;
+  text-align: center;
+  justify-content: center;
 }
-.form-signin {
-   padding: 5rem 40rem;
+.header {
+  margin-top: 30px;
+}
+#username {
+  text-align: center;
+  width: fit-content;
+}
+#password {
+  text-align: center;
+  width: fit-content;
 }
 </style>

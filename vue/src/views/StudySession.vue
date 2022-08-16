@@ -26,7 +26,7 @@
     <div>
       <button v-on:click="completeSession()">Complete Session</button>
     </div>-->
-    <div class="flash-card-div" v-bind:style="backGround">
+    <div class="flash-card-div" v-bind:style="background">
       <div id="front" v-if="!isFlipped">
         <div class="top-of-card">
           <p id="card-label">
@@ -96,7 +96,7 @@ export default {
     },
   },
   computed: {
-    backGround() {
+    background() {
       if (this.isFlipped == true) {
         return;
       }

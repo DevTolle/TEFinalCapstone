@@ -93,7 +93,7 @@ export default {
   flex-grow: 1;
 }
 .card {
-  box-shadow: 5px 5px 10px 2px rgba(0, 0, 0, 0.8);
+  
   background: black;
   display: flex;
   justify-content: space-between;
@@ -106,6 +106,11 @@ export default {
   text-align: center;
   flex-grow: 1;
   min-width: 200px;
+}
+
+.card:hover{
+  transform: scale(1.01, 1.01);
+  box-shadow: 2px 2px 2px 2px rgba(0, 0, 0, 0.8);
 }
 
 .card > h4 {

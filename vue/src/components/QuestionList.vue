@@ -97,6 +97,8 @@ export default {
       }
       this.$store.commit("RESET_RESULTS");
       this.$store.commit("SET_CARDS", this.cardsByDeck);
+
+      this.$store.commit("STORE_LAST_SESSION", this.$route.params.id);
     });
   },
   DOMContentLoaded() {

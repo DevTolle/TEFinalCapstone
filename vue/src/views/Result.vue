@@ -3,8 +3,8 @@
       <h1>Your result is: {{calculateResult}}%</h1>
       <h5>Amount of correct answers: {{$store.state.result.amountCorrect}}</h5>
       <h6>The number of questions answered : {{$store.state.result.amountAnswered}}</h6>
-      <button v-on:click="goHome">Go home</button>
-      <button v-on:click="goToDeck">Go to deck</button>
+      <button class="btn" v-on:click="goHome">Go home</button>
+      <button class="btn" v-on:click="goToDeck">Go to deck</button>
 
   </div>
 </template>
@@ -30,7 +30,7 @@ export default {
 
         },
         goToDeck(){
-            this.$router.push({name: "getCardsByDeck"})
+            this.$router.push({name: "getCardsByDeck", params: {id: this.$store.state.lastSessionStarted}})
         }
     }
 
@@ -49,7 +49,10 @@ export default {
 
 button{
     font-weight:bold;
-    margin-top:10px;
+    margin:10px;
+    
 }
+
+
 
 </style>

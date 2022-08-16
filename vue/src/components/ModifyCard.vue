@@ -39,12 +39,12 @@
           maxlength="150"
           placeholder="keywords"
           v-model="card.keywords"
-          required
+         
           autofocus
         />
       </div>
       <div class="submit">
-        <input type="submit" value="Submit" />
+        <input class="btn" type="submit" value="Submit" />
       </div>
     </div>
   </form>

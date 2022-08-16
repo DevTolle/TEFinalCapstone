@@ -12,7 +12,7 @@
       required
       autofocus
     />
-    <input id="submit" type="submit" value="Submit" />
+    <input class="btn" id="submit" type="submit" value="Submit" />
     </div>
     </form>
   </div>

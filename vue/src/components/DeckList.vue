@@ -99,9 +99,7 @@ export default {
   justify-content: space-between;
   margin: 20px 20px 20px 0px;
   border-radius: 10px;
-  border-color: black;
-  border: 40px 40px 40px 40px;
-  border-width: 10px;
+
   height: 300px;
   max-width: max-content;
   background-color: white;

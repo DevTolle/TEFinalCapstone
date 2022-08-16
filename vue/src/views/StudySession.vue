@@ -1,36 +1,6 @@
 <template>
   <div class="main">
-<<<<<<< HEAD
     <div class="flash-card-div" v-bind:style="backGround">
-=======
-    <!--<div class="card-primary">
-      <div class="header">
-        <p>{{ currentCard + 1 }}</p>
-        <div class="question" v-show="!isFlipped">
-          <p>{{ $store.state.DeckOfCards[currentCard].question }}</p>
-          <button
-            type="button"
-            class="btn"
-            id="flip"
-            v-on:click="isFlipped = !isFlipped"
-          >
-            Flip
-          </button>
-        </div>
-        <div class="answer" v-show="isFlipped">
-          <p>{{ $store.state.DeckOfCards[currentCard].answer }}</p>
-          <div class="buttons">
-            <button id="correct" v-on:click="markCorrect()">Correct</button>
-            <button id="wrong" v-on:click="markIncorrect()">Incorrect</button>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div>
-      <button v-on:click="completeSession()">Complete Session</button>
-    </div>-->
-    <div class="flash-card-div" v-bind:style="background">
->>>>>>> 83de03bad44608f659351e8fa8d161c0db40169e
       <div id="front" v-if="!isFlipped">
         <div class="top-of-card">
           <p id="card-label">
@@ -53,13 +23,6 @@
         </p>
       </div>
       <div id="back" v-if="isFlipped">
-<<<<<<< HEAD
-=======
-        <div class="top-of-card">
-          <button id="correct" v-on:click="markCorrect()">Correct</button>
-          <button id="wrong" v-on:click="markIncorrect()">Incorrect</button>
-        </div>
->>>>>>> 83de03bad44608f659351e8fa8d161c0db40169e
         <p id="answer">{{ $store.state.DeckOfCards[currentCard].answer }}</p>
         <div class="bottom-of-card">
           <button id="correct" v-on:click="markCorrect()"><i class="fa-solid fa-circle-check fa-4x"></i></button>
@@ -126,6 +89,8 @@ export default {
   border: 0px;
   font-size: 28px;
   margin-top: 20px;
+  height: fit-content;
+  overflow-wrap: break-word;
 }
 
 #answer {
@@ -133,6 +98,9 @@ export default {
   font-size: 28px;
   font-weight: bold;
   margin-top: 50px;
+  flex-wrap: wrap;
+  height: fit-content;
+  overflow-wrap: break-word;
 }
 
 .top-of-card {

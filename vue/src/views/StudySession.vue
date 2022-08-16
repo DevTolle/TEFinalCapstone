@@ -27,8 +27,31 @@
       <button v-on:click="completeSession()">Complete Session</button>
     </div>-->
     <div class="flash-card-div" v-bind:style="backGround">
-      <div id="top-of-card">
-        <p class="question">Question:</p>
+      <div id="front" v-if="!isFlipped">
+        <div class="top-of-card">
+          <p id="card-label">
+            Question {{ currentCard + 1 }} of
+            {{ $store.state.DeckOfCards.length }}
+          </p>
+          <div id="button-div">
+            <button
+              type="button"
+              class="btn"
+              id="flip"
+              v-on:click="isFlipped = !isFlipped"
+            >
+              Flip
+            </button>
+          </div>
+        </div>
+        <p id="question">
+          {{ $store.state.DeckOfCards[currentCard].question }}
+        </p>
+      </div>
+      <div id="back" v-if="isFlipped">
+        <div class="top-of-card"><button id="correct" v-on:click="markCorrect()">Correct</button>
+            <button id="wrong" v-on:click="markIncorrect()">Incorrect</button></div>
+        <p id="answer">{{ $store.state.DeckOfCards[currentCard].answer }}</p>
       </div>
     </div>
   </div>
@@ -74,6 +97,9 @@ export default {
   },
   computed: {
     backGround() {
+      if (this.isFlipped == true) {
+        return;
+      }
       return {
         backgroundImage: `url(${require("../../public/index-card-resized.jpg")})`,
       };
@@ -83,14 +109,32 @@ export default {
 </script>
 
 <style scoped>
-.question {
-  font-size: 60px;
+#question {
+  border: 0px;
+  font-size: 28px;
+  margin-top: 20px;
+}
+
+#answer {
+  border: 0px;
+  font-size: 28px;
+}
+
+.top-of-card {
+  display: flex;
+  justify-content: space-between;
+}
+
+#card-label {
+  font-size: 50px;
+  border: 0px;
 }
 
 .flash-card-div {
-  width: 800px;
-  height: 480px;
+  width: 600px;
+  height: 360px;
   margin-top: 40px;
+  background-color: white;
 }
 
 .main {

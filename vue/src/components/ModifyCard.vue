@@ -1,5 +1,5 @@
 <template>
-  <form v-on:submit="submitChanges()">
+  <form v-on:submit.prevent="submitChanges()">
     <div class="form-container">
       <h1>Edit Card</h1>
       <div>
@@ -67,18 +67,10 @@ export default {
   methods: {
     submitChanges() {
       CardService.modifyCard(this.card)
-      .then(r => {
-        if(r.status == 200) {
-          CardService.getCard(this.$route.params.id).then((response) => {
-        if (response.status == 200) {
-          this.card = response.data;
-          this.card.cardId = parseInt(this.$route.params.id);
-        }
+      .then(() => {
+        this.$router.push({name: 'getCardsByDeck', params: {id: this.card.deckID}})
       })
-        }
-      })
-      this.$router.push({ name: "home"});
-    },
+    }
   },
   created() {
     CardService.getCard(this.$route.params.id).then((response) => {

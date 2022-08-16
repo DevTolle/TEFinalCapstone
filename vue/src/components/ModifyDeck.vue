@@ -4,7 +4,7 @@
 
     <!-- <br /> -->
     <div class="form-container">
-      <form>
+      <form @submit.prevent="modifyDeck">
         <textarea
           v-model="deck.deckName"
           placeholder="Deck Name"
@@ -14,7 +14,7 @@
           required
           autofocus
         ></textarea>
-        <button id="submitbutton" type="submit" @click="modifyDeck">Submit</button>
+        <button id="submitbutton" type="submit">Submit</button>
       </form>
     </div>
   </div>
@@ -33,7 +33,10 @@ export default {
   },
   methods: {
     modifyDeck() {
-      DeckService.modifyDeck();
+      DeckService.modifyDeck(this.deck, this.deck.deckId )
+      .then( ()=> {
+        this.$router.push({name: 'home'})
+      })
     },
   },
 };

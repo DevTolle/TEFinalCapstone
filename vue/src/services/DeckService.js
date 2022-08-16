@@ -9,7 +9,7 @@ export default {
     createDeck(deck) {
         return axios.post('deck', deck)
     },
-    modifyDeck(deck) {
-        return axios.put(``, deck)
+    modifyDeck(deck, id) {
+        return axios.put(`/deck/${id}`, deck)
     }
 }

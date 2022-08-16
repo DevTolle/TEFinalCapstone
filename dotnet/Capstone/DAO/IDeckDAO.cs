@@ -11,6 +11,7 @@ namespace Capstone.DAO
         public Deck GetDeckById(int deckId);
         public List<Deck> GetAllDecksByCurrentUser(int userId);
         public bool createDeck(string deckName, int userID);
+        public bool updateDeck(Deck updated);
 
     }
 }

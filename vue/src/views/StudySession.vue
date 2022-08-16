@@ -89,6 +89,8 @@ export default {
   border: 0px;
   font-size: 28px;
   margin-top: 20px;
+  height: fit-content;
+  overflow-wrap: break-word;
 }
 
 #answer {
@@ -96,6 +98,9 @@ export default {
   font-size: 28px;
   font-weight: bold;
   margin-top: 50px;
+  flex-wrap: wrap;
+  height: fit-content;
+  overflow-wrap: break-word;
 }
 
 .top-of-card {

@@ -116,6 +116,8 @@ export default {
 }
 .card {
   text-align: center;
+  height: fit-content;
+  overflow-wrap: break-word;
   display: grid;
   grid-template-areas:
     "question question"

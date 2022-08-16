@@ -1,5 +1,5 @@
 <template>
-  <div id="login" class="text-center">
+  <div id="login">
     <form class="form-signin" @submit.prevent="login">
       <h1 class="h3 mb-3 font-weight-bold header">Please Sign In</h1>
       <div class="alert alert-danger" role="alert" v-if="invalidCredentials">
@@ -93,33 +93,19 @@ export default {
 
 <style scoped>
 #login {
-  width: 100vw;
-  height: 100vh;
+  display: flex;
+  text-align: center;
+  justify-content: center;
 }
 .header {
-  display: grid;
-  grid-area: header;
-}
-.form-signin {
-  padding: 5rem 40rem;
-  background-color: yellow;
-  text-align: center;
-}
-.form-group {
-  display: grid;
-  grid-template-areas: 
-  "header"
-  "username"
-  "password";
-  height: fit-content;
-  width: fit-content;
+  margin-top: 30px;
 }
 #username {
-  display: grid;
-  grid-area: username;
+  text-align: center;
+  width: fit-content;
 }
 #password {
-  display: grid;
-  grid-area: password;
+  text-align: center;
+  width: fit-content;
 }
 </style>

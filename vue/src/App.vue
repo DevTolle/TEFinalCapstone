@@ -41,8 +41,9 @@ export default {
 .form-container {
   max-width: 500px;
   margin: auto;
-  background: white;
+  background: #87CEEB;
   padding: 10px;
+  text-align: center;
 }
 
 .card {

@@ -60,11 +60,11 @@ export default {
     height: fit-content;
   }
 
-  /*.header {
+  .header {
     text-align: center;
-    padding-top: 1em;
-    font-weight:bold;
-  }*/
+    padding-top: 50px;
+    /*font-weight:bold;*/
+  }
 
   /* .form-container{
     /* width: fit-content; 

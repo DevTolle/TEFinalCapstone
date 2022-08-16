@@ -1,7 +1,7 @@
 <template>
   <form v-on:submit.prevent="submitChanges()">
     <div class="form-container">
-      <h1>Edit Card</h1>
+      <h1 id="edit-card">Edit Card</h1>
       <div>
         <label for="question-area">Question</label>
         <textarea
@@ -119,5 +119,9 @@ label {
 
 .submit {
   text-align: center;
+}
+
+#edit-card{
+  padding-top: 50px;
 }
 </style>

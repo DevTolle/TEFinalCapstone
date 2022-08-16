@@ -3,7 +3,8 @@
       <h1>Your result is: {{calculateResult}}%</h1>
       <h5>Amount of correct answers: {{$store.state.result.amountCorrect}}</h5>
       <h6>The number of questions answered : {{$store.state.result.amountAnswered}}</h6>
-      <button v-on:click="BackToHomePage">Back to deck page</button>
+      <button v-on:click="goHome">Go home</button>
+      <button v-on:click="goToDeck">Go to deck</button>
 
   </div>
 </template>
@@ -24,9 +25,12 @@ export default {
         }
     },
     methods:{
-        BackToHomePage(){
+        goHome(){
             this.$router.push({name: "home"})
 
+        },
+        goToDeck(){
+            this.$router.push({name: "getCardsByDeck"})
         }
     }
 

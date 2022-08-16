@@ -124,16 +124,18 @@ export default {
   grid-area: bottom;
   display: flex;
   justify-content: space-around;
+  padding-top: 100px;
 }
 #flip {
   justify-self: left;
   padding-left: 30px;
   padding-right: 30px;
   text-align: center;
-  height: 20px;
+  height: 50px;
   width: fit-content;
 }
 #edit {
+  height: 50px;
   justify-self: right;
   padding-left: 30px;
   padding-right: 30px;
@@ -151,5 +153,6 @@ export default {
 }
 #delete {
   background-color: red;
+  height: 50px;
 }
 </style>

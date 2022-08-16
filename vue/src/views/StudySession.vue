@@ -1,10 +1,6 @@
 <template>
   <div class="main">
-<<<<<<< HEAD
-    <div class="flash-card-div" v-bind:style="backGround">
-=======
     <div class="flash-card-div" v-bind:style="background">
->>>>>>> 545b5c2d6ab2f8cc1f460ed482e54e267c198044
       <div id="front" v-if="!isFlipped">
         <div class="top-of-card">
           <p id="card-label">

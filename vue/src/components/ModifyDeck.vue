@@ -1,6 +1,8 @@
 <template>
-  <div class="main">
+  <div class="main-modify-card">
     <h2 class="header">Modify Deck</h2>
+
+    <!-- <br /> -->
     <div class="form-container">
       <form>
         <textarea
@@ -38,6 +40,13 @@ export default {
 </script>
 
 <style scoped>
-  .main {
+  .main-modify-card{
+    background-color: yellow;
+    width: 100%;
+    height:100vw;
+
+    align-items: center;
+    /* width: 100vh; */
+    
   }
 </style>

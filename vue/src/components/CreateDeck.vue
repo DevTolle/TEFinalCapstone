@@ -1,19 +1,19 @@
 <template>
-  <div class=form-container>
+  <div class="form-container">
     <form v-on:submit.prevent="submitDeck('name')">
       <div class="form">
-    <h1 id="title">Add A Deck</h1>
-    <input
-      type="text"
-      class="form-control"
-      placeholder="Deck Name"
-      maxlength="50"
-      v-model="deck.DeckName"
-      required
-      autofocus
-    />
-    <input class="btn" id="submit" type="submit" value="Submit" />
-    </div>
+        <h1 id="title">Add A Deck</h1>
+        <input
+          type="text"
+          class="form-control"
+          placeholder="Deck Name"
+          maxlength="50"
+          v-model="deck.DeckName"
+          required
+          autofocus
+        />
+        <input class="btn" id="submit" type="submit" value="Submit" />
+      </div>
     </form>
   </div>
 </template>
@@ -27,7 +27,7 @@ export default {
   data() {
     return {
       deck: {
-        DeckName: ""
+        DeckName: "",
       },
       invalidCredentials: false,
       networkError: false,
@@ -35,10 +35,10 @@ export default {
   },
   methods: {
     submitDeck() {
-        console.log(this.deck);
+      console.log(this.deck);
       DeckService.createDeck(this.deck).then((r) => {
         if (r.status == 201) {
-          this.$router.push('home');
+          this.$router.push("home");
         }
       });
     },

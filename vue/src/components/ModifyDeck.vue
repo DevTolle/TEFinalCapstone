@@ -1,9 +1,10 @@
 <template>
   <div class="main-modify-card">
-    <h1 class="header">Modify Deck</h1>
+    
 
     <!-- <br /> -->
     <div class="form-container">
+      <h1 class="header">Edit Deck</h1>
       <form @submit.prevent="modifyDeck">
         <!-- <textarea
           v-model="deck.deckName"
@@ -19,6 +20,7 @@
                 type="text" 
                 placeholder="Deck Name"
                 id="deckname"
+                class="form-control"
                 required
                 autofocus>
 
@@ -58,30 +60,34 @@ export default {
     height: fit-content;
   }
 
-  .header {
+  /*.header {
     text-align: center;
     padding-top: 1em;
     font-weight:bold;
-  }
+  }*/
 
-  .form-container{
-    /* width: fit-content; */
+  /* .form-container{
+    /* width: fit-content; 
     text-align: center;
     width: 400px;
     height: 300px;
-  }
+  } */
 
-  form{
+  /*form{
     background-color: red;
     height: 30%;
 
-  }
+  }*/
 
   #deckname{
     /* margin: 20px; */
     width: 100%;
     height: 100%;
     text-align: center;
-     margin-bottom: 10px;
+    margin-bottom: 10px;
+  }
+
+  form{
+    text-align: center;
   }
 </style>

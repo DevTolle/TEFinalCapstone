@@ -55,3 +55,5 @@ INSERT INTO card (answer, deck_id, question) VALUES ('Batman', 5, 'What man?');
 INSERT INTO card (answer, deck_id, question) VALUES ('I''m not', 4, 'Why are you nervous?');
 INSERT INTO card (answer, deck_id, question, keywords) VALUES ('Bob', 5, 'What is your name, Matt?', 'data structure, dictionary, OOP, Ploymorphism');
 
+
+SELECT * from card

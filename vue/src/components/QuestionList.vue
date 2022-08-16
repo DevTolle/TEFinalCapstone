@@ -131,11 +131,12 @@ export default {
   padding-left: 30px;
   padding-right: 30px;
   text-align: center;
-  height: 50px;
+  height: fit-content;
   width: fit-content;
 }
 #edit {
-  height: 50px;
+  height: fit-content;
+  width: fit-content;
   justify-self: right;
   padding-left: 30px;
   padding-right: 30px;
@@ -153,6 +154,7 @@ export default {
 }
 #delete {
   background-color: red;
-  height: 50px;
+  height: fit-content;
+  width: fit-content;
 }
 </style>

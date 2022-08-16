@@ -1,31 +1,5 @@
 <template>
   <div class="main">
-    <!--<div class="card-primary">
-      <div class="header">
-        <p>{{ currentCard + 1 }}</p>
-        <div class="question" v-show="!isFlipped">
-          <p>{{ $store.state.DeckOfCards[currentCard].question }}</p>
-          <button
-            type="button"
-            class="btn"
-            id="flip"
-            v-on:click="isFlipped = !isFlipped"
-          >
-            Flip
-          </button>
-        </div>
-        <div class="answer" v-show="isFlipped">
-          <p>{{ $store.state.DeckOfCards[currentCard].answer }}</p>
-          <div class="buttons">
-            <button id="correct" v-on:click="markCorrect()">Correct</button>
-            <button id="wrong" v-on:click="markIncorrect()">Incorrect</button>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div>
-      <button v-on:click="completeSession()">Complete Session</button>
-    </div>-->
     <div class="flash-card-div" v-bind:style="backGround">
       <div id="front" v-if="!isFlipped">
         <div class="top-of-card">
@@ -49,9 +23,11 @@
         </p>
       </div>
       <div id="back" v-if="isFlipped">
-        <div class="top-of-card"><button id="correct" v-on:click="markCorrect()">Correct</button>
-            <button id="wrong" v-on:click="markIncorrect()">Incorrect</button></div>
         <p id="answer">{{ $store.state.DeckOfCards[currentCard].answer }}</p>
+        <div class="bottom-of-card">
+          <button id="correct" v-on:click="markCorrect()"><i class="fa-solid fa-circle-check fa-4x"></i></button>
+          <button id="wrong" v-on:click="markIncorrect()"><i class="fa-solid fa-circle-xmark fa-4x"></i></button>
+        </div>
       </div>
     </div>
   </div>
@@ -118,11 +94,19 @@ export default {
 #answer {
   border: 0px;
   font-size: 28px;
+  font-weight: bold;
+  margin-top: 50px;
 }
 
 .top-of-card {
   display: flex;
   justify-content: space-between;
+}
+.bottom-of-card {
+  display: flex;
+  justify-content: center;
+  text-align: center;
+  padding: 20px 20px 20px 20px;
 }
 
 #card-label {
@@ -141,14 +125,6 @@ export default {
   display: flex;
   justify-content: center;
 }
-
-.card {
-  display: grid;
-  grid-template-areas:
-    "top top top"
-    "question question question"
-    "correct middle wrong";
-}
 .header {
   display: grid;
   grid-area: top;
@@ -156,11 +132,18 @@ export default {
   text-align: center;
 }
 #correct {
-  background-color: green;
-  grid-area: correct;
+  display: flex;
+  margin-right: 50px;
+  border: none;
+  background: white;
+  color: green;
+  margin-top: 100px;
 }
 #wrong {
-  grid-area: wrong;
-  background-color: red;
+  display: flex;
+  border: none;
+  background: white;
+  color: red;
+  margin-top: 100px;
 }
 </style>

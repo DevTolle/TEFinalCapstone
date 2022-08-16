@@ -1,7 +1,7 @@
 <template>
-  <div id="register" class="text-center">
+  <div id="register">
     <form class="form-register" @submit.prevent="register">
-      <h1 class="h3 mb-3 font-weight-bold">Create Account</h1>
+      <h1 class="h3 mb-3 font-weight-bold header">Create Account</h1>
       <div class="alert alert-danger" role="alert" v-if="registrationErrors">
         {{ registrationErrorMsg }}
       </div>
@@ -96,12 +96,12 @@ export default {
 <style scoped>
 
 #register {
-  width: 100vw;
-  height: 100vh;
+  display: flex;
+  justify-content: center;
+  text-align: center;
 }
-
-.form-register{
-  padding: 5rem 40rem;
+.header {
+  margin-top: 30px;
 }
 
 </style>

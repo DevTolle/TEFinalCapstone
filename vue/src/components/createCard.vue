@@ -28,7 +28,7 @@
       />
       
       <br />
-      <button id="submitbutton" v-on:click="submitCard()">Submit</button>
+      <button id="submitbutton" class="btn" v-on:click="submitCard()">Submit</button>
       </div>
     </div>
   </div>

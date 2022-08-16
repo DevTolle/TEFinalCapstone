@@ -23,7 +23,7 @@
                 autofocus>
 
         <br>
-        <button id="submitbutton" type="submit">Submit</button>
+        <button class="btn" id="submitbutton" type="submit">Submit</button>
       </form>
     </div>
   </div>

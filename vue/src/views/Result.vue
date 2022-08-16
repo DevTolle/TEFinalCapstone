@@ -1,8 +1,10 @@
 <template>
-  <div>
-      <h4>Your Result is: {{calculateResult}}%</h4>
-      <h6>Amount of correct answers: {{$store.state.result.amountCorrect}}</h6>
-      <h6>Amount of Answered questions: {{$store.state.result.amountAnswered}}</h6>
+  <div class="result">
+      <h1>Your result is: {{calculateResult}}%</h1>
+      <h5>Amount of correct answers: {{$store.state.result.amountCorrect}}</h5>
+      <h6>The number of questions answered : {{$store.state.result.amountAnswered}}</h6>
+      <button v-on:click="goHome">Go home</button>
+      <button v-on:click="goToDeck">Go to deck</button>
 
   </div>
 </template>
@@ -21,12 +23,33 @@ export default {
 
             return (average.toFixed(2) * 100);
         }
+    },
+    methods:{
+        goHome(){
+            this.$router.push({name: "home"})
+
+        },
+        goToDeck(){
+            this.$router.push({name: "getCardsByDeck"})
+        }
     }
 
 }
 
 </script>
 
-<style>
+<style scoped>
+
+.result {
+    height: 100vh;
+    text-align: center;
+    padding: 10em;
+    height: fit-content;
+}
+
+button{
+    font-weight:bold;
+    margin-top:10px;
+}
 
 </style>

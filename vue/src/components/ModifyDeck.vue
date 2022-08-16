@@ -55,12 +55,13 @@ export default {
   .main-modify-card{
     width: 100%;
     height:100vw;
+    height: fit-content;
   }
 
   .header {
     text-align: center;
     padding-top: 1em;
-    /* font: weight; */
+    font-weight:bold;
   }
 
   .form-container{

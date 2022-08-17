@@ -5,7 +5,6 @@ import Login from "../views/Login.vue";
 import Logout from "../views/Logout.vue";
 import Register from "../views/Register.vue";
 import store from "../store/index";
-import CardList from "../views/CardList.vue"
 import DeckList from "../components/DeckList.vue";
 import QuestionList from "../components/QuestionList.vue"
 import CreateDeck from "../components/CreateDeck.vue"
@@ -65,11 +64,6 @@ const router = new Router({
     {
       path: "*",
       redirect: "/",
-    },
-    {
-      path: '/user/:id',
-      name: 'displayCardList',
-      component: CardList
     },
     {
       path: '/deck',

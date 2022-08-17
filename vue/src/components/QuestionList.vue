@@ -118,7 +118,6 @@ export default {
 .card-title {
   text-align: center;
   max-width: max-content;
-  grid-area: question;
 }
 .card {
   text-align: center;
@@ -126,7 +125,6 @@ export default {
   overflow-wrap: break-word;
 }
 .buttons {
-  grid-area: bottom;
   display: flex;
   justify-content: space-around;
   

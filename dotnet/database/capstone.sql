@@ -31,8 +31,8 @@ CREATE TABLE deck (
 )
 CREATE TABLE card (
 	card_id int IDENTITY(1,1) PRIMARY KEY NOT NULL,
-	question nvarchar(100) NOT NULL,
-	answer nvarchar(150) NOT NULL,
+	question nvarchar(250) NOT NULL,
+	answer nvarchar(250) NOT NULL,
 	deck_id int NOT NULL,
 	keywords nvarchar(200) DEFAULT '',
 	FOREIGN KEY (deck_id) REFERENCES deck (deck_id)
@@ -54,6 +54,3 @@ INSERT INTO card (answer, deck_id, question) VALUES ('This is an admins answer',
 INSERT INTO card (answer, deck_id, question) VALUES ('Batman', 5, 'What man?');
 INSERT INTO card (answer, deck_id, question) VALUES ('I''m not', 4, 'Why are you nervous?');
 INSERT INTO card (answer, deck_id, question, keywords) VALUES ('Bob', 5, 'What is your name, Matt?', 'data structure, dictionary, OOP, Ploymorphism');
-
-
-SELECT * from card

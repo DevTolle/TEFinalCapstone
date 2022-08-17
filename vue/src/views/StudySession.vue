@@ -19,7 +19,7 @@
           </div>
         </div>
         <p id="question">
-          {{ $store.state.DeckOfCards[currentCard].question }}
+          {{ $store.state.DeckOfCards[currentCard].question }}:
         </p>
       </div>
       <div id="back" v-if="isFlipped">
@@ -117,6 +117,8 @@ export default {
 #card-label {
   font-size: 50px;
   border: 0px;
+  padding-left:16px;
+  margin: none;
 }
 
 .flash-card-div {
@@ -153,5 +155,9 @@ export default {
 }
 #back {
   text-align: center;
+}
+
+#question{
+  padding-left: 16px;
 }
 </style>

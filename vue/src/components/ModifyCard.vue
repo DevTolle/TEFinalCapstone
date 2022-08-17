@@ -2,7 +2,7 @@
   <form v-on:submit.prevent="submitChanges()">
     <div class="form-container">
       <h1 id="edit-card">Edit Card</h1>
-      <div>
+      <div id="edit-card-form">
         <label for="question-area">Question</label>
         <textarea
           rows="3"
@@ -15,8 +15,6 @@
           required
           autofocus
         />
-      </div>
-      <div class="entry-area">
         <label for="answer-area">Answer</label>
         <textarea
           rows="3"
@@ -44,7 +42,8 @@
         />
       </div>
       <div class="submit">
-        <input class="btn" type="submit" value="Submit" />
+        <input class="btn form-btn" type="submit" value="Submit" />
+        <button class="btn form-btn" v-on:click="$router.push({name: 'getCardsByDeck', params:{id: $store.state.deck.deckID}})">Cancel</button>
       </div>
     </div>
   </form>
@@ -115,6 +114,7 @@ export default {
 
 label {
   margin-bottom: 0px;
+
 }
 
 .submit {
@@ -123,5 +123,9 @@ label {
 
 #edit-card{
   padding-top: 50px;
+}
+
+#edit-card-form{
+  text-align: left;
 }
 </style>

@@ -12,7 +12,8 @@
           required
           autofocus
         />
-        <input class="btn" id="submit" type="submit" value="Submit" />
+        <input class="btn form-btn" id="submit" type="submit" value="Submit" />
+        <button class="btn form-btn" v-on:click="$router.push({name: 'home'})">Cancel</button>
       </div>
     </form>
   </div>

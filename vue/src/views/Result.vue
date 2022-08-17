@@ -1,6 +1,6 @@
 <template>
   <div class="result">
-      <h1>Your result is: {{calculateResult}}%</h1>
+      <h1>Your score is: {{calculateResult}}%</h1>
       <h5>Amount of correct answers: {{$store.state.result.amountCorrect}}</h5>
       <h6>The number of questions answered : {{$store.state.result.amountAnswered}}</h6>
       <button class="btn" v-on:click="goHome">Go home</button>

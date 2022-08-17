@@ -76,6 +76,10 @@ export default {
   align-items: center;
 }
 
+.form-btn{
+    width: 80px;
+  }
+
 
 @import './styles/colors.scss';
 

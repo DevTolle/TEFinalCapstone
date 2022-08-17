@@ -75,6 +75,7 @@ export default {
 
 .card-btn{
   width: 110px;
+  max-height: 40px;
 }
 
 .card:hover{

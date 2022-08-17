@@ -13,8 +13,7 @@
       <div
         v-for="card of cardsByDeck"
         v-bind:key="card.id"
-        class="card card-detail"
-        style="width: 18rem"
+        class="card"
       >
         <div class="fit-this">
           <h4 class="card-title" v-show="!card.isFlipped">
@@ -28,7 +27,6 @@
           <button
             type="button"
             class="btn card-btn"
-            id="flip"
             v-on:click="card.isFlipped = !card.isFlipped"
           >
             Flip
@@ -37,14 +35,12 @@
             type="button"
             class="btn btn-delete card-btn"
             @click="deleteCard(card.cardId)"
-            id="delete"
           >
             Delete Card
           </button>
           <button
             v-on:click="goToModifyCard(card.cardId)"
             class="btn card-btn"
-            id="edit"
           >
             Edit Card
           </button>
@@ -128,32 +124,40 @@ export default {
   text-align: center;
   max-width: max-content;
 }
-.card {
+
+/*.card {
   text-align: center;
   height: 350px;
+  min-width: 450px;
   overflow-wrap: break-word;
-}
+}*/
 .buttons {
   display: flex;
   justify-content: space-around;
   
 }
+/*
 #flip {
   justify-self: left;
   padding-left: 30px;
   padding-right: 30px;
   text-align: center;
   height: fit-content;
-  width: fit-content;
+  /* width: fit-content; 
 }
 #edit {
-  height: fit-content;
-  width: fit-content;
+  /* height: fit-content; 
+  /* width: fit-content; 
   justify-self: right;
   padding-left: 30px;
   padding-right: 30px;
   text-align: center;
 }
+  #delete {
+    background-color: red;
+    /* height: fit-content; 
+    /* width: fit-content; 
+  }*/
 .card-holder {
   display: flex;
   justify-content: space-evenly;
@@ -164,10 +168,9 @@ export default {
   display: flex;
   justify-content: center;
 }
-#delete {
+
+.btn-delete {
   background-color: red;
-  height: fit-content;
-  /* width: fit-content; */
 }
 .fit-this {
   display: flex;

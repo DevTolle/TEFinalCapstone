@@ -3,12 +3,13 @@
     <div class="form-container">
       <h1 id="title">Add a card to: {{$store.state.deck.deckName}}</h1>
       <textarea
-      maxlength="250"
+        maxlength="250"
         type="text"
         class="form-control"
         placeholder="Question"
         id="question"
         name="question"
+        required
         v-model="card.Question"
       />
       <br />
@@ -19,6 +20,7 @@
         placeholder="Answer"
         id="answer"
         name="answer"
+        required
         v-model="card.Answer"
       />
       <br />

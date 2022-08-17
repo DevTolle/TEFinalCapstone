@@ -3,22 +3,21 @@
     <h1>Welcome to QuizIt!</h1>
     <!-- <p>Welcome to QuizProduct!</p> -->
     <deck-list v-if="$store.state.token" />
-
-    <!-- <button v-on:click="goToAddDeck"
-        type="button"
-        class="btn-primary"
-        v-if="$store.state.token">
-        Add a Deck
-      </button> -->
+    <div class="head" v-if="!$store.state.token">
+      <h2 class="header">
+        Welcome to QuizIt, a fun flashcard app that is designed for everyone,
+        from children in elementary school, to adults studying in college!
+      </h2>
+    </div>
   </div>
 </template>
 
 <script>
-import DeckList from '../components/DeckList.vue'
+import DeckList from "../components/DeckList.vue";
 export default {
   name: "home",
   components: {
-    DeckList
+    DeckList,
   },
   // methods: {
   //   goToAddDeck(){
@@ -28,24 +27,25 @@ export default {
 };
 </script>
 <style>
-
-.home{
+.home {
   padding: 2rem 4rem;
-  /* height: 100%;
-  width: 100vw; */
-
-
+  height: 100vh;
+  width: 100vw;
+  background-image: url("../../public/home_background.jpg");
 }
 
 .home > h1 {
   display: flex;
   justify-content: center;
   margin-bottom: 4rem;
-  font-family: 'DynaPuff'
+  font-family: "DynaPuff";
 }
 
 .container > .class > h1 {
   background: black;
   margin-bottom: 10px;
+}
+.head {
+  
 }
 </style>

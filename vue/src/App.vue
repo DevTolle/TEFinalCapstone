@@ -60,6 +60,7 @@ export default {
   min-width: 450px;
   max-width: 450px;
 }
+
   .btn {
   color: white;
   background-color: black;

@@ -1,6 +1,5 @@
 <template>
   <div class="add-card-body">
-    <h1 id="deck-name">{{deck.deckName}}</h1>
     <div class="add-card-btn">
       <button v-on:click="goToCreateCard()" type="button" class="btn">
         Add a Card
@@ -16,8 +15,14 @@
         class="card card-detail"
         style="width: 18rem"
       >
-        <h4 class="card-title" v-show="!card.isFlipped">{{ card.question }}</h4>
+        <div class="fit-this">
+          <h4 class="card-title" v-show="!card.isFlipped">
+            {{ card.question }}
+          </h4>
+        </div>
+        <div class="back-this">
         <h4 class="card-title" v-show="card.isFlipped">{{ card.answer }}</h4>
+        </div>
         <div class="buttons">
           <button
             type="button"
@@ -32,7 +37,9 @@
             class="btn btn-delete card-btn"
             @click="deleteCard(card.cardId)"
             id="delete"
-          >Delete Card</button>
+          >
+            Delete Card
+          </button>
           <button
             v-on:click="goToModifyCard(card.cardId)"
             class="btn card-btn"
@@ -48,28 +55,24 @@
 
 <script>
 import CardService from "../services/CardService.js";
-import DeckService from "../services/DeckService.js";
 export default {
   data() {
     return {
       cardsByDeck: [],
-      deck: {}
     };
   },
   props: {
-    confirmed: Boolean
+    confirmed: Boolean,
   },
   methods: {
     deleteCard(id) {
-      this.confirmed = confirm("Are you sure you want delete this card?")
+      this.confirmed = confirm("Are you sure you want delete this card?");
       if (this.confirmed === true) {
-        CardService.deleteCard(id)
-        this.$router.push({name: 'home'})
+        CardService.deleteCard(id);
+        this.$router.push({ name: "home" });
+      } else {
+        alert("This card will not be deleted!");
       }
-      else {
-        alert("This card will not be deleted!")
-      }
-      
     },
     goToCreateCard() {
       this.$router.push({ name: "addCard", params: { id: this.currentDeck } });
@@ -85,8 +88,8 @@ export default {
       });
     },
     startStudySession() {
-      this.$router.push({ name: "studySession"});
-    }
+      this.$router.push({ name: "studySession" });
+    },
   },
   computed: {
     currentDeck() {
@@ -103,13 +106,6 @@ export default {
 
       this.$store.commit("STORE_LAST_SESSION", this.$route.params.id);
     });
-    DeckService.getDeck(this.$route.params.id).then((response) => {
-      if (response.status == 200) {
-        this.deck = response.data;
-
-      }
-      this.$store.commit("STORE_DECK_NAME", this.deck);
-    })
   },
   DOMContentLoaded() {
     this.pullCurrentDecks();
@@ -126,19 +122,14 @@ export default {
 }
 .card {
   text-align: center;
-  height: fit-content;
+  height: 350px;
   overflow-wrap: break-word;
-  display: grid;
-  grid-template-areas:
-    "question question"
-    "middle middle"
-    "bottom bottom";
 }
 .buttons {
   grid-area: bottom;
   display: flex;
   justify-content: space-around;
-  padding-top: 100px;
+  
 }
 #flip {
   justify-self: left;
@@ -171,11 +162,21 @@ export default {
   height: fit-content;
   /* width: fit-content; */
 }
-
-#deck-name{
-  /* background-color: green; */
+.fit-this {
+  display: flex;
+  overflow-wrap: break-word;
+  overflow: auto;
+  max-width: fit-content;
   text-align: center;
-  margin-top: 50px;
-  margin-bottom: 50px;
+  align-self: center;
+}
+.back-this {
+  display: flex;
+  overflow-wrap: break-word;
+  overflow: auto;
+  max-width: fit-content;
+  text-align: center;
+  align-self: center;
+  vertical-align: top;
 }
 </style>

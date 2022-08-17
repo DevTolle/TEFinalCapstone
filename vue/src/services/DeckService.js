@@ -11,5 +11,8 @@ export default {
     },
     modifyDeck(deck, id) {
         return axios.put(`/deck/${id}`, deck)
+    },
+    getDeck(id){
+        return axios.get(`/deck/${id}`)
     }
 }

@@ -1,5 +1,6 @@
 <template>
   <div class="add-card-body">
+    <h1 id="deck-name">{{deck.deckName}}</h1>
     <div class="add-card-btn">
       <button v-on:click="goToCreateCard()" type="button" class="btn">
         Add a Card
@@ -47,10 +48,12 @@
 
 <script>
 import CardService from "../services/CardService.js";
+import DeckService from "../services/DeckService.js";
 export default {
   data() {
     return {
       cardsByDeck: [],
+      deck: {}
     };
   },
   props: {
@@ -100,6 +103,13 @@ export default {
 
       this.$store.commit("STORE_LAST_SESSION", this.$route.params.id);
     });
+    DeckService.getDeck(this.$route.params.id).then((response) => {
+      if (response.status == 200) {
+        this.deck = response.data;
+
+      }
+      this.$store.commit("STORE_DECK_NAME", this.deck.deckName);
+    })
   },
   DOMContentLoaded() {
     this.pullCurrentDecks();
@@ -160,5 +170,12 @@ export default {
   background-color: red;
   height: fit-content;
   width: fit-content;
+}
+
+#deck-name{
+  /* background-color: green; */
+  text-align: center;
+  margin-top: 50px;
+  margin-bottom: 50px;
 }
 </style>

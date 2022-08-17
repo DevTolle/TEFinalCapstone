@@ -31,7 +31,6 @@ export default {
   padding: 2rem 4rem;
   height: 100vh;
   width: 100vw;
-  background-image: url("../../public/home_background.jpg");
 }
 
 .home > h1 {
@@ -44,8 +43,5 @@ export default {
 .container > .class > h1 {
   background: black;
   margin-bottom: 10px;
-}
-.head {
-  
 }
 </style>

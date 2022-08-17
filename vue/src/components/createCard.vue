@@ -3,6 +3,7 @@
     <div class="form-container">
       <h1 id="title">Add a card to: {{$store.state.deck.deckName}}</h1>
       <textarea
+      maxlength="250"
         type="text"
         class="form-control"
         placeholder="Question"
@@ -12,6 +13,7 @@
       />
       <br />
       <textarea
+      maxlength="250"
         type="text"
         class="form-control"
         placeholder="Answer"

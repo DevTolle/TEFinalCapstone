@@ -6,7 +6,7 @@
         <label for="question-area">Question</label>
         <textarea
           rows="3"
-          maxlength="100"
+          maxlength="250"
           v-model="card.question"
           id="question-area"
           type="text-field"
@@ -18,7 +18,7 @@
         <label for="answer-area">Answer</label>
         <textarea
           rows="3"
-          maxlength="150"
+          maxlength="250"
           v-model="card.answer"
           id="question-area"
           type="text"

@@ -47,26 +47,18 @@ export default {
 }
 
 .card {
-  box-shadow: 5px 5px 10px 2px rgba(0,0,0,.8);
+  box-shadow: 5px 5px 10px 2px rgba(0, 0, 0, 0.8);
   background: black;
   display: flex;
   justify-content: space-between;
   margin: 20px 20px 20px 0px;
   border-radius: 10px;
-  border-color: black;
-  border: 40px 40px 40px 40px;
-  border-width: 10px;
-  height: 300px;
-  max-width: max-content;
-  background-color: rgb(126, 29, 121);
+  min-height: 300px;
+  background-color: white;
   text-align: center;
   flex-grow: 1;
-  min-width: 200px;
-  display: grid;
-  grid-template-areas: 
-  "name name"
-  "middle middle"
-  "view edit";
+  min-width: 450px;
+  max-width: 450px;
 }
   .btn {
   color: white;
@@ -83,6 +75,12 @@ export default {
 .card-btn{
   width: 110px;
 }
+
+.card:hover{
+  transform: scale(1.01, 1.01);
+  box-shadow: 2px 2px 2px 2px rgba(0, 0, 0, 0.8);
+}
+
 
 
 @import './styles/colors.scss';

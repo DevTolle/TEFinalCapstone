@@ -92,7 +92,8 @@ export default {
   flex-wrap: wrap;
   flex-grow: 1;
 }
-.card {
+
+/* .card {
   box-shadow: 5px 5px 10px 2px rgba(0, 0, 0, 0.8);
   background: black;
   display: flex;
@@ -105,10 +106,10 @@ export default {
   text-align: center;
   flex-grow: 1;
   min-width: 200px;
-}
+} */
 
 .card > h4 {
-  word-break: break-all;
+  word-break: break-word;
 }
 .card-title {
   text-align: center;

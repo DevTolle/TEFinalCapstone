@@ -93,13 +93,12 @@ export default {
   flex-grow: 1;
 }
 .card {
-  
+  box-shadow: 5px 5px 10px 2px rgba(0, 0, 0, 0.8);
   background: black;
   display: flex;
   justify-content: space-between;
   margin: 20px 20px 20px 0px;
   border-radius: 10px;
-
   height: 300px;
   max-width: max-content;
   background-color: white;
@@ -108,15 +107,14 @@ export default {
   min-width: 200px;
 }
 
-.card:hover{
-  transform: scale(1.01, 1.01);
-  box-shadow: 2px 2px 2px 2px rgba(0, 0, 0, 0.8);
-}
-
 .card > h4 {
   word-break: break-all;
 }
-
+.card-title {
+  text-align: center;
+  margin: 20px 20px 20px 20px;
+  grid-area: name;
+}
 .btn {
   color: white;
   background-color: black;
@@ -124,12 +122,6 @@ export default {
   text-align: center;
   align-items: center;
 }
-.card-title {
-  text-align: center;
-  margin: 20px 20px 20px 20px;
-  grid-area: name;
-}
-
 .btn-description {
   display: block;
 }

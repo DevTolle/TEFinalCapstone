@@ -10,7 +10,7 @@
           <div id="button-div">
             <button
               type="button"
-              class="btn"
+              class="btn card-btn"
               id="flip"
               v-on:click="isFlipped = !isFlipped"
             >
@@ -19,7 +19,7 @@
           </div>
         </div>
         <p id="question">
-          {{ $store.state.DeckOfCards[currentCard].question }}:
+          {{ $store.state.DeckOfCards[currentCard].question }}
         </p>
       </div>
       <div id="back" v-if="isFlipped">
@@ -88,7 +88,7 @@ export default {
 #question {
   border: 0px;
   font-size: 28px;
-  margin-top: 20px;
+  margin-top: 0px;
   height: fit-content;
   overflow-wrap: break-word;
 }
@@ -103,22 +103,23 @@ export default {
   overflow-wrap: break-word;
 }
 
+#card-label {
+  font-size: 50px;
+  border: 0px;
+  padding-left:16px;
+  margin-bottom: 0px;
+}
+
 .top-of-card {
   display: flex;
   justify-content: space-between;
 }
+
 .bottom-of-card {
   display: flex;
   justify-content: center;
   text-align: center;
   padding: 20px 20px 20px 20px;
-}
-
-#card-label {
-  font-size: 50px;
-  border: 0px;
-  padding-left:16px;
-  margin: none;
 }
 
 .flash-card-div {
@@ -132,12 +133,14 @@ export default {
   display: flex;
   justify-content: center;
 }
+
 .header {
   display: grid;
   grid-area: top;
   font-weight: bold;
   text-align: center;
 }
+
 #correct {
   display: flex;
   margin-right: 50px;
@@ -146,6 +149,7 @@ export default {
   color: green;
   margin-top: 100px;
 }
+
 #wrong {
   display: flex;
   border: none;
@@ -153,6 +157,7 @@ export default {
   color: red;
   margin-top: 100px;
 }
+
 #back {
   text-align: center;
 }

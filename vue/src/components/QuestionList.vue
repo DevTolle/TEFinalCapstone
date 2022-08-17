@@ -2,10 +2,10 @@
   <div class="add-card-body">
     <h1 id="deck-name">{{deck.deckName}}</h1>
     <div class="add-card-btn">
-      <button v-on:click="goToCreateCard()" type="button" class="btn">
+      <button v-on:click="goToCreateCard()" type="button" class="btn question-list-btn">
         Add a Card
       </button>
-      <button v-on:click="startStudySession()" type="button" class="btn">
+      <button v-on:click="startStudySession()" type="button" class="btn question-list-btn">
         Start study session
       </button>
     </div>

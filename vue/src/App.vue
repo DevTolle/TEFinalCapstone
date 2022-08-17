@@ -78,6 +78,10 @@ export default {
   max-height: 40px;
 }
 
+.question-list-btn {
+  width: 160px;
+}
+
 .card:hover{
   transform: scale(1.01, 1.01);
   box-shadow: 2px 2px 2px 2px rgba(0, 0, 0, 0.8);

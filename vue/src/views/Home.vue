@@ -44,7 +44,4 @@ export default {
   background: black;
   margin-bottom: 10px;
 }
-.head {
-  
-}
 </style>

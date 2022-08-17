@@ -100,7 +100,9 @@ export default {
   margin: 20px 20px 20px 0px;
   border-radius: 10px;
   height: 300px;
-  max-width: max-content;
+  max-width: fit-content;
+  overflow: auto;
+  overflow-wrap: break-word;
   background-color: white;
   text-align: center;
   flex-grow: 1;

@@ -69,6 +69,10 @@ export default {
   "view edit";
 }
 
+.form-btn{
+    width: 80px;
+  }
+
 
 @import './styles/colors.scss';
 

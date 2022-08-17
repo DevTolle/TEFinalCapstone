@@ -25,7 +25,8 @@
                 autofocus>
 
         <br>
-        <button class="btn" id="submitbutton" type="submit">Submit</button>
+        <button class="btn form-btn" id="submitbutton" type="submit">Submit</button>
+        <button class="btn form-btn" v-on:click="$router.push({name: 'home'})">Cancel</button>
       </form>
     </div>
   </div>
@@ -90,4 +91,6 @@ export default {
   form{
     text-align: center;
   }
+
+  
 </style>

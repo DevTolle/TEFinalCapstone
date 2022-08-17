@@ -108,7 +108,7 @@ export default {
         this.deck = response.data;
 
       }
-      this.$store.commit("STORE_DECK_NAME", this.deck.deckName);
+      this.$store.commit("STORE_DECK_NAME", this.deck);
     })
   },
   DOMContentLoaded() {

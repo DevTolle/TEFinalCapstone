@@ -1,7 +1,7 @@
 <template>
   <div>
     <div class="form-container">
-      <h1 id="title">Add Card</h1>
+      <h1 id="title">Add a card to: {{$store.state.deck.deckName}}</h1>
       <textarea
         type="text"
         class="form-control"
@@ -30,9 +30,10 @@
       />
 
       <br />
-      <button id="submitbutton" class="btn" v-on:click="submitCard()">
+      <button id="submitbutton" class="btn form-btn" v-on:click="submitCard()">
         Submit
       </button>
+      <button class="btn form-btn" v-on:click="$router.push({name: 'getCardsByDeck'})">Cancel</button>
     </div>
   </div>
 </template>

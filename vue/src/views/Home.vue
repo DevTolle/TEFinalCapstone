@@ -31,7 +31,6 @@ export default {
   padding: 2rem 4rem;
   height: 100vh;
   width: 100vw;
-  background-image: url("../../public/home_background.jpg");
 }
 
 .home > h1 {

@@ -68,6 +68,13 @@ export default {
   "middle middle"
   "view edit";
 }
+  .btn {
+  color: white;
+  background-color: black;
+  margin: 1em;
+  text-align: center;
+  align-items: center;
+}
 
 .form-btn{
     width: 80px;

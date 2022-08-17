@@ -26,7 +26,7 @@
         <div class="buttons">
           <button
             type="button"
-            class="btn"
+            class="btn card-btn"
             id="flip"
             v-on:click="card.isFlipped = !card.isFlipped"
           >
@@ -34,7 +34,7 @@
           </button>
           <button
             type="button"
-            class="btn btn-delete"
+            class="btn btn-delete card-btn"
             @click="deleteCard(card.cardId)"
             id="delete"
           >
@@ -42,7 +42,7 @@
           </button>
           <button
             v-on:click="goToModifyCard(card.cardId)"
-            class="btn"
+            class="btn card-btn"
             id="edit"
           >
             Edit Card
@@ -160,7 +160,7 @@ export default {
 #delete {
   background-color: red;
   height: fit-content;
-  width: fit-content;
+  /* width: fit-content; */
 }
 .fit-this {
   display: flex;

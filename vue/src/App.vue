@@ -80,6 +80,10 @@ export default {
     width: 80px;
   }
 
+.card-btn{
+  width: 110px;
+}
+
 
 @import './styles/colors.scss';
 

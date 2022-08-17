@@ -18,14 +18,14 @@
         <div class="button-control">
           <button
             type="button"
-            class="btn btn-view"
+            class="btn btn-view card-btn"
             v-on:click="goToQuestionList(deck.deckID)"
           >
             View Deck
           </button>
           <button
             type="button"
-            class="btn btn-edit"
+            class="btn btn-edit card-btn"
             @click="goToEditDeck(deck.deckID)"
           >
             Edit Deck
@@ -136,7 +136,7 @@ export default {
 .btn-edit {
   grid-area: edit;
   height: fit-content;
-  width: fit-content;
+  /* width: fit-content; */
   vertical-align: middle;
 }
 .btn-view {

@@ -8,21 +8,19 @@
         Welcome to QuizIt, a fun flashcard app that is designed for everyone,
         from children in elementary school, to adults studying in college!
       </h2>
-      <div class="body">
-      <h3>What does our app let you do?</h3>
-      <h4>
+      <h3 class="whatcando">What does our app let you do?</h3>
+      <h4 class="featheader">
         Great question! Within our app, you can do many things, including:
       </h4>
-      </div>
       <ul class="features">
-        <li>Create Decks</li>
-        <li>Create Flashcards</li>
-        <li>Start and Finish Study Sessions</li>
-        <li>Get Detailed Results After Study Sessions</li>
-        <li>Edit Cards and Decks</li>
-        <li>Create Multiple Decks</li>
+        <li class="list-item">- Create Decks</li>
+        <li class="list-item">- Create Flashcards</li>
+        <li class="list-item">- Start and Finish Study Sessions</li>
+        <li class="list-item">- Get Detailed Results After Study Sessions</li>
+        <li class="list-item">- Edit Cards and Decks</li>
+        <li class="list-item">- Create Multiple Decks</li>
       </ul>
-      <h2 class="footer">Think you might like it? <router-link v-bind:to="{name: 'login'}"><i>Try it Out!</i></router-link></h2>
+      <h2 class="footer">Think you might like it? <router-link class="link" v-bind:to="{name: 'login'}"><i> Try it Out! </i></router-link></h2>
     </div>
   </div>
 </template>
@@ -56,6 +54,43 @@ export default {
 }
 .header {
   display: flex;
+  margin-top: 40px;
   justify-content: center;
+  text-align: center;
+}
+.whatcando {
+  margin-top: 40px;
+  text-align: center;
+  display: flex;
+  justify-content: center;
+}
+.featheader {
+  margin-top: 40px;
+  display: flex;
+  justify-content: center;
+  text-align: center;
+}
+.featheader {
+  font-weight: bold;
+  text-align: center;
+}
+
+.list-item {
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  font-weight: bold;
+  margin-top: 40px;
+  margin-bottom: 40px;
+  font-size: 18px;
+}
+.footer {
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  font-size: 20px;
+}
+.link {
+  margin-left: 10px;
 }
 </style>

@@ -62,24 +62,8 @@ export default {
 .header {
   text-align: center;
   padding-top: 50px;
-  /*font-weight:bold;*/
 }
-
-/* .form-container{
-    /* width: fit-content; 
-    text-align: center;
-    width: 400px;
-    height: 300px;
-  } */
-
-/*form{
-    background-color: red;
-    height: 30%;
-
-  }*/
-
 #deckname {
-  /* margin: 20px; */
   width: 100%;
   height: 100%;
   text-align: center;

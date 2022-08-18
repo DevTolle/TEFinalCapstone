@@ -52,7 +52,4 @@ button{
     margin:10px;
     
 }
-
-
-
 </style>

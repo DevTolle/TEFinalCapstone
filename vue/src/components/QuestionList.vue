@@ -1,10 +1,11 @@
 <template>
   <div class="add-card-body">
+    <h1 id="deck-name">{{deck.deckName}}</h1>
     <div class="add-card-btn">
-      <button v-on:click="goToCreateCard()" type="button" class="btn">
+      <button v-on:click="goToCreateCard()" type="button" class="btn question-list-btn">
         Add a Card
       </button>
-      <button v-on:click="startStudySession()" type="button" class="btn">
+      <button v-on:click="startStudySession()" type="button" class="btn question-list-btn">
         Start study session
       </button>
     </div>
@@ -12,8 +13,7 @@
       <div
         v-for="card of cardsByDeck"
         v-bind:key="card.id"
-        class="card card-detail"
-        style="width: 18rem"
+        class="card"
       >
         <div class="fit-this">
           <h4 class="card-title" v-show="!card.isFlipped">
@@ -55,10 +55,12 @@
 
 <script>
 import CardService from "../services/CardService.js";
+import DeckService from "../services/DeckService.js"
 export default {
   data() {
     return {
       cardsByDeck: [],
+      deck: {}
     };
   },
   props: {
@@ -106,6 +108,13 @@ export default {
 
       this.$store.commit("STORE_LAST_SESSION", this.$route.params.id);
     });
+    DeckService.getDeck(this.$route.params.id).then((response) => {
+      if(response.status == 200){
+        this.deck = response.data;
+      }
+      this.$store.commit("STORE_DECK_NAME", this.deck);
+    })
+
   },
   DOMContentLoaded() {
     this.pullCurrentDecks();
@@ -118,17 +127,18 @@ export default {
 .card-title {
   text-align: center;
   max-width: max-content;
-}
+}/*
 .card {
   text-align: center;
   height: 350px;
   overflow-wrap: break-word;
-}
+}*/
 .buttons {
   display: flex;
   justify-content: space-around;
   
 }
+/*
 #flip {
   justify-self: left;
   padding-left: 30px;
@@ -136,7 +146,7 @@ export default {
   text-align: center;
   height: fit-content;
   width: fit-content;
-}
+}*/
 #edit {
   height: fit-content;
   width: fit-content;
@@ -148,7 +158,7 @@ export default {
 .card-holder {
   display: flex;
   justify-content: space-evenly;
-  min-width: fit-content;
+  /*min-width: fit-content;*/
 }
 
 .add-card-btn {
@@ -157,7 +167,6 @@ export default {
 }
 #delete {
   background-color: red;
-  height: fit-content;
 }
 .fit-this {
   display: flex;
@@ -167,6 +176,13 @@ export default {
   text-align: center;
   align-self: center;
 }
+
+#deck-name {
+  margin-top: 50px;
+  margin-bottom: 50px;
+  text-align: center;
+}
+
 .back-this {
   display: flex;
   overflow-wrap: break-word;

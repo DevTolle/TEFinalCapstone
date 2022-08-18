@@ -30,7 +30,10 @@
       </div>
       <div class="submit">
         <input class="btn form-btn" type="submit" value="Submit" />
-        <button class="btn form-btn" v-on:click="$router.push({name: 'getCardsByDeck', params:{id: $store.state.deck.deckID}})">Cancel</button>
+        <button class="btn form-btn" 
+                v-on:click="$router.push({name: 'getCardsByDeck', params:{id: $store.state.deck.deckID}})">
+                Cancel
+        </button>
       </div>
     </div>
   </form>

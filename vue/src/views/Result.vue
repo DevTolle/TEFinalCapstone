@@ -1,10 +1,14 @@
 <template>
-  <div class="result">
-      <h1>Your score is: {{calculateResult}}%</h1>
-      <h5>Amount of correct answers: {{$store.state.result.amountCorrect}}</h5>
-      <h6>The number of questions answered : {{$store.state.result.amountAnswered}}</h6>
-      <button class="btn" v-on:click="goHome">Go home</button>
-      <button class="btn" v-on:click="goToDeck">Go to deck</button>
+  <div class="result ">
+      <div class="card" >
+        <h1>Your score is: {{calculateResult}}%</h1>
+        <h5>Amount of correct answers: {{$store.state.result.amountCorrect}}</h5>
+        <h6>The number of questions answered : {{$store.state.result.amountAnswered}}</h6>
+        <div class="btn-container">
+            <button class="btn card-btn" v-on:click="goHome">Go home</button>
+            <button class="btn card-btn" v-on:click="goToDeck">Go to deck</button>
+        </div>
+      </div>
 
   </div>
 </template>
@@ -45,6 +49,8 @@ export default {
     text-align: center;
     padding: 10em;
     height: fit-content;
+    display: flex;
+    justify-content: center;
 }
 
 button{
@@ -52,7 +58,11 @@ button{
     margin:10px;
     
 }
-
+.btn-container{
+    display:flex;
+    flex-direction: row;
+    justify-content: center;
+}
 
 
 </style>

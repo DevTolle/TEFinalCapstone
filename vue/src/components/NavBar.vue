@@ -3,6 +3,7 @@
     <router-link class="nav-item" v-bind:to="{ name: 'home' }">
       <h2 id="header">QuizIt!</h2>
     </router-link>
+    
     <router-link
       class="nav-item"
       v-bind:to="{ name: 'register' }"
@@ -60,5 +61,10 @@
 .nav-item:hover {
   text-decoration: none;
   text-transform: none;
+}
+
+
+.fa-solid fa-house-blank{
+  background-color: yellow;
 }
 </style>

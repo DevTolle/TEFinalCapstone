@@ -1,9 +1,9 @@
 <template>
   <div class="result ">
       <div class="card" >
-        <h1>Your score is: {{calculateResult}}%</h1>
-        <h5>Amount of correct answers: {{$store.state.result.amountCorrect}}</h5>
-        <h6>The number of questions answered : {{$store.state.result.amountAnswered}}</h6>
+        <h1 id="score">Your score is: {{calculateResult}}%</h1>
+        <h5>Total correct: {{$store.state.result.amountCorrect}}</h5>
+        <h5>Total answered: {{$store.state.result.amountAnswered}}</h5>
         <div class="btn-container">
             <button class="btn card-btn" v-on:click="goHome">Go home</button>
             <button class="btn card-btn" v-on:click="goToDeck">Go to deck</button>
@@ -63,6 +63,8 @@ button{
     flex-direction: row;
     justify-content: center;
 }
-
+#score{
+    margin-top: 50px;
+}
 
 </style>

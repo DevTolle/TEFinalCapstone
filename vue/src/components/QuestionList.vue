@@ -70,8 +70,10 @@ export default {
     deleteCard(id) {
       this.confirmed = confirm("Are you sure you want delete this card?");
       if (this.confirmed === true) {
-        CardService.deleteCard(id);
-        this.$router.push({ name: "home" });
+        CardService.deleteCard(id)
+          .then(() => {
+            this.$router.push({ name: "home" });
+          });
       } else {
         alert("This card will not be deleted!");
       }

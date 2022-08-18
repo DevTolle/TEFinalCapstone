@@ -22,14 +22,19 @@
           {{ $store.state.DeckOfCards[currentCard].question }}
         </p>
       </div>
+
       <div id="back" v-if="isFlipped">
-        <p id="answer">{{ $store.state.DeckOfCards[currentCard].answer }}</p>
+        <div class="answer-container">
+          <p id="answer">{{ $store.state.DeckOfCards[currentCard].answer }}</p>
+        </div>
         <div class="bottom-of-card">
           <button id="correct" v-on:click="markCorrect()"><i class="fa-solid fa-circle-check fa-4x"></i></button>
           <button id="wrong" v-on:click="markIncorrect()"><i class="fa-solid fa-circle-xmark fa-4x"></i></button>
         </div>
       </div>
+
     </div>
+
   </div>
 </template>
 
@@ -115,11 +120,17 @@ export default {
   justify-content: space-between;
 }
 
+.answer-container{
+  height: 220px;
+}
+
 .bottom-of-card {
   display: flex;
   justify-content: center;
   text-align: center;
   padding: 20px 20px 20px 20px;
+  height: 76px;
+  position:sticky;
 }
 
 .flash-card-div {
@@ -142,20 +153,16 @@ export default {
 }
 
 #correct {
-  display: flex;
   margin-right: 50px;
   border: none;
   background: white;
   color: green;
-  margin-top: 100px;
 }
 
 #wrong {
-  display: flex;
   border: none;
   background: white;
   color: red;
-  margin-top: 100px;
 }
 
 #back {

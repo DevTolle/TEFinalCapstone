@@ -4,15 +4,6 @@
     <div class="form-container">
       <h1 class="header">Edit Deck</h1>
       <form @submit.prevent="modifyDeck">
-        <!-- <textarea
-          v-model="deck.deckName"
-          placeholder="Deck Name"
-          name="DeckName"
-        
-          rows="3"
-          required
-          autofocus
-        ></textarea> -->
 
         <input
           maxlength="50"

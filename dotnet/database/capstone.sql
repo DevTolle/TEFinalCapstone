@@ -42,15 +42,12 @@ CREATE TABLE card (
 -- These values should not be kept when going to Production
 INSERT INTO users (username, password_hash, salt, user_role) VALUES ('user','Jg45HuwT7PZkfuKTz6IB90CtWY4=','LHxP4Xh7bN0=','user');
 INSERT INTO users (username, password_hash, salt, user_role) VALUES ('admin','YhyGVQ+Ch69n4JMBncM4lNF/i9s=', 'Ar/aB2thQTI=','admin');
-INSERT INTO deck (deck_name, user_id) VALUES ('User Deck', 1);
-INSERT INTO deck (deck_name, user_id) VALUES ('User Deck 2', 1);
-INSERT INTO deck (deck_name, user_id) VALUES ('Admin Deck', 2);
-INSERT INTO deck (deck_name, user_id) VALUES ('Another Deck', 2);
-INSERT INTO deck (deck_name, user_id) VALUES ('Out of order Deck', 1);
-INSERT INTO card (answer, deck_id, question) VALUES ('Appropriate answer', 1, 'Question 1');
-INSERT INTO card (answer, deck_id, question) VALUES ('This is working', 1, 'Question 2');
-INSERT INTO card (answer, deck_id, question) VALUES ('Another answer', 2, 'Another Question');
-INSERT INTO card (answer, deck_id, question) VALUES ('This is an admins answer', 3, 'This is an admins Question');
-INSERT INTO card (answer, deck_id, question) VALUES ('Batman', 5, 'What man?');
-INSERT INTO card (answer, deck_id, question) VALUES ('I''m not', 4, 'Why are you nervous?');
-INSERT INTO card (answer, deck_id, question, keywords) VALUES ('Bob', 5, 'What is your name, Matt?', 'data structure, dictionary, OOP, Ploymorphism');
+
+INSERT INTO deck (deck_name, user_id) VALUES ('Technical Interview Deck', 1);
+INSERT INTO deck (deck_name, user_id) VALUES ('Behaviorial Interview Deck', 1);
+INSERT INTO deck (deck_name, user_id) VALUES ('Tech Elevator Deck', 1);
+INSERT INTO deck (deck_name, user_id) VALUES ('Concepts Learned In Summer Cohort', 1);
+
+INSERT INTO card (deck_id, question, answer) VALUES (1, 'What does OOP stands for?', 'Object Oriented Programming');
+
+SELECT * FROM card

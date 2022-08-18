@@ -27,19 +27,6 @@
           required
           autofocus
         />
-        <label for="keywords">Keywords</label>
-        <textarea
-          type="text"
-          class="form-control"
-          name="keywords"
-          id="keywords"
-          rows="3"
-          maxlength="150"
-          placeholder="keywords"
-          v-model="card.keywords"
-         
-          autofocus
-        />
       </div>
       <div class="submit">
         <input class="btn form-btn" type="submit" value="Submit" />
@@ -83,21 +70,6 @@ export default {
 </script>
 
 <style>
-/*
-#QADiv {
-  display: inline-flex;
-  justify-content: space-around;
-  width: 100vw;
-}
-
-.entry-area {
-  display: inline-flex;
-  flex-grow: 1;
-  flex-direction: column;
-  margin: 0px, 10rem, 0px, 10rem;
-}
-*/
-
 .background {
   background-color: #fad397;
   height: 100%;

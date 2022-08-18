@@ -8,6 +8,19 @@
         Welcome to QuizIt, a fun flashcard app that is designed for everyone,
         from children in elementary school, to adults studying in college!
       </h2>
+      <h3>What does our app let you do?</h3>
+      <h4>
+        Great question! Within our app, you can do many things, including:
+      </h4>
+      <ul>
+        <li>Create Decks</li>
+        <li>Create Flashcards</li>
+        <li>Start and Finish Study Sessions</li>
+        <li>Get Detailed Results After Study Sessions</li>
+        <li>Edit Cards and Decks</li>
+        <li>Create Multiple Decks</li>
+      </ul>
+      <h2>Think you might like it? <router-link v-bind:to="{name: 'login'}"><i>Try it Out!</i></router-link></h2>
     </div>
   </div>
 </template>
@@ -19,11 +32,6 @@ export default {
   components: {
     DeckList,
   },
-  // methods: {
-  //   goToAddDeck(){
-  //     this.$router.push({ name: "addDeck"});
-  //   }
-  // }
 };
 </script>
 <style>

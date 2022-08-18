@@ -75,16 +75,13 @@ export default {
 
 <style>
 .deck {
-  /* width: 100vw; */
   width: 100%;
   max-width: 100vw;
 }
 
 .deck > h3 {
   color: #48483a;
-  /*width: fit-content;*/
   margin-bottom: 20px;
-  /* flex-grow: 1; */
 }
 .card-holder {
   display: flex;
@@ -92,24 +89,6 @@ export default {
   flex-wrap: wrap;
   flex-grow: 1;
 }
-
-/* .card {
-  box-shadow: 5px 5px 10px 2px rgba(0, 0, 0, 0.8);
-  background: black;
-  display: flex;
-  justify-content: space-between;
-  margin: 20px 20px 20px 0px;
-  border-radius: 10px;
-  height: 300px;
-  max-width: fit-content;
-  overflow: auto;
-  overflow-wrap: break-word;
-  background-color: white;
-  text-align: center;
-  flex-grow: 1;
-  min-width: 200px;
-} */
-
 .card > h4 {
   word-break: break-word;
 }

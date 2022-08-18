@@ -3,7 +3,10 @@
     <router-link class="nav-item" v-bind:to="{ name: 'home' }">
       <h2 id="header">QuizIt!</h2>
     </router-link>
-    
+    <router-link class="nav-item" v-bind:to="{ name: 'home' }">
+      <i class="fa-solid fa-house"></i>
+      Home
+    </router-link>
     <router-link
       class="nav-item"
       v-bind:to="{ name: 'register' }"
@@ -41,8 +44,6 @@
   display: inline-flex;
   width: 100vw;
   justify-content: space-around;
-  
-
 }
 #header {
   font-weight: bold;
